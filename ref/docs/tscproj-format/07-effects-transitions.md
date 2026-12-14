@@ -24,20 +24,24 @@ Effects are stored in the `effects` array of media items:
 ## Effect Properties
 
 ### `name` (string)
+
 - **Description**: Effect type identifier
 - **Required**: Yes
 - **Examples**: `"ColorAdjustment"`, `"Blur"`, `"DeviceShadow"`
 
 ### `effectId` (integer)
+
 - **Description**: Unique ID for this effect instance
 - **Required**: No
 - **Note**: Used for effect references
 
 ### `enabled` (boolean)
+
 - **Description**: Whether effect is active
 - **Default**: `true`
 
 ### `parameters` (object)
+
 - **Description**: Effect-specific settings
 - **Required**: Yes
 - **Content**: Varies by effect type
@@ -45,6 +49,7 @@ Effects are stored in the `effects` array of media items:
 ## Common Effects
 
 ### Color Adjustment
+
 ```json
 {
   "name": "ColorAdjustment",
@@ -60,6 +65,7 @@ Effects are stored in the `effects` array of media items:
 ```
 
 ### Blur
+
 ```json
 {
   "name": "Blur",
@@ -71,6 +77,7 @@ Effects are stored in the `effects` array of media items:
 ```
 
 ### Drop Shadow
+
 ```json
 {
   "name": "DropShadow",
@@ -89,6 +96,7 @@ Effects are stored in the `effects` array of media items:
 ```
 
 ### Device Frame
+
 ```json
 {
   "name": "DeviceFrame",
@@ -125,27 +133,32 @@ Transitions are stored in the `transitions` array at the track level:
 ## Transition Properties
 
 ### `name` (string)
+
 - **Description**: Transition type
 - **Required**: Yes
 - **Examples**: `"Fade"`, `"Glitch"`, `"Wipe"`, `"Slide"`
 
 ### `duration` (integer)
+
 - **Description**: Transition length
 - **Units**: Project edit rate units
 - **Required**: Yes
 
 ### `rightMedia` (integer)
+
 - **Description**: ID of the clip after the transition
 - **Required**: Yes
 - **Note**: Transition occurs between this and previous clip
 
 ### `attributes` (object)
+
 - **Description**: Transition-specific settings
 - **Required**: Yes
 
 ## Common Transition Attributes
 
 ### Universal Attributes
+
 ```json
 {
   "bypass": false,           // Skip transition
@@ -159,6 +172,7 @@ Transitions are stored in the `transitions` array at the track level:
 ### Transition-Specific Attributes
 
 #### Fade
+
 ```json
 {
   "name": "Fade",
@@ -173,6 +187,7 @@ Transitions are stored in the `transitions` array at the track level:
 ```
 
 #### Wipe
+
 ```json
 {
   "name": "Wipe",
@@ -184,6 +199,7 @@ Transitions are stored in the `transitions` array at the track level:
 ```
 
 #### Slide
+
 ```json
 {
   "name": "Slide",
@@ -195,6 +211,7 @@ Transitions are stored in the `transitions` array at the track level:
 ```
 
 #### Glitch
+
 ```json
 {
   "name": "Glitch",
@@ -257,6 +274,7 @@ Effect parameters can be animated using keyframes:
 ## Audio Effects
 
 ### Volume/Gain
+
 ```json
 {
   "name": "AudioGain",
@@ -268,6 +286,7 @@ Effect parameters can be animated using keyframes:
 ```
 
 ### Noise Removal
+
 ```json
 {
   "name": "NoiseRemoval",
@@ -279,6 +298,7 @@ Effect parameters can be animated using keyframes:
 ```
 
 ### Equalizer
+
 ```json
 {
   "name": "Equalizer",
@@ -293,6 +313,7 @@ Effect parameters can be animated using keyframes:
 ## Visual Effects
 
 ### Chroma Key (Green Screen)
+
 ```json
 {
   "name": "ChromaKey",
@@ -310,6 +331,7 @@ Effect parameters can be animated using keyframes:
 ```
 
 ### Cursor Effects
+
 ```json
 {
   "name": "CursorEffects",
@@ -334,6 +356,7 @@ Transitions connect adjacent media items:
 ```
 
 ### Duration Overlap
+
 - Transition duration overlaps both clips
 - Reduces effective duration of both clips
 - Must not exceed either clip's duration
@@ -341,21 +364,25 @@ Transitions connect adjacent media items:
 ## Best Practices
 
 1. **Effect Order**
+
    - Apply color correction first
    - Add stylistic effects next
    - Apply output effects last
 
-2. **Performance**
+1. **Performance**
+
    - Limit effect count per clip
    - Disable unused effects
    - Use simple transitions for better playback
 
-3. **Transitions**
+1. **Transitions**
+
    - Keep transitions short (0.5-2 seconds)
    - Match transition style to content
    - Use consistent transitions throughout
 
-4. **Parameter Ranges**
+1. **Parameter Ranges**
+
    - Stay within documented ranges
    - Test extreme values carefully
    - Provide defaults for all parameters

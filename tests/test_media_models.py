@@ -1,7 +1,6 @@
 # this_file: tests/test_media_models.py
 """Comprehensive tests for media models."""
 
-
 from camtasio.models.media import AudioMedia, Callout, ImageMedia, VideoMedia
 
 
@@ -32,20 +31,26 @@ class TestVideoMedia:
             "duration": 0,
             "mediaStart": 0,
             "mediaDuration": 0,
-            "scalar": 1.0
+            "scalar": 1.0,
         }
         assert result == expected
 
     def test_to_dict_with_all_fields(self):
         """Test to_dict with all fields populated."""
         media = VideoMedia(
-            id=1, src=2, track_number=3, start=100, duration=200,
-            media_start=50, media_duration=150, scalar=1.5,
+            id=1,
+            src=2,
+            track_number=3,
+            start=100,
+            duration=200,
+            media_start=50,
+            media_duration=150,
+            scalar=1.5,
             attributes={"visible": True},
             parameters={"opacity": 0.8},
             effects=[{"type": "blur"}],
             metadata={"filename": "test.mp4"},
-            animation_tracks={"position": []}
+            animation_tracks={"position": []},
         )
         result = media.to_dict()
 
@@ -66,7 +71,8 @@ class TestVideoMedia:
     def test_scale_spatial_basic_parameters(self):
         """Test spatial scaling of basic parameters."""
         media = VideoMedia(
-            id=1, src=1,
+            id=1,
+            src=1,
             parameters={
                 "translation0": 100,
                 "translation1": 200,
@@ -78,8 +84,8 @@ class TestVideoMedia:
                 "geometryCrop1": 20,
                 "geometryCrop2": 30,
                 "geometryCrop3": 40,
-                "other_param": "unchanged"
-            }
+                "other_param": "unchanged",
+            },
         )
 
         scaled = media.scale_spatial(2.0)
@@ -106,26 +112,17 @@ class TestVideoMedia:
     def test_scale_spatial_with_keyframes(self):
         """Test spatial scaling with keyframes."""
         media = VideoMedia(
-            id=1, src=1,
+            id=1,
+            src=1,
             parameters={
                 "translation0": {
-                    "keyframes": [
-                        {"time": 0, "value": 100},
-                        {"time": 1000, "value": 200}
-                    ]
+                    "keyframes": [{"time": 0, "value": 100}, {"time": 1000, "value": 200}]
                 },
                 "scale1": {
-                    "keyframes": [
-                        {"time": 500, "value": 1.5},
-                        {"time": 2000, "value": 2.0}
-                    ]
+                    "keyframes": [{"time": 500, "value": 1.5}, {"time": 2000, "value": 2.0}]
                 },
-                "non_spatial": {
-                    "keyframes": [
-                        {"time": 0, "value": 0.5}
-                    ]
-                }
-            }
+                "non_spatial": {"keyframes": [{"time": 0, "value": 0.5}]},
+            },
         )
 
         scaled = media.scale_spatial(2.0)
@@ -145,11 +142,7 @@ class TestVideoMedia:
 
     def test_scale_temporal_basic(self):
         """Test temporal scaling of basic properties."""
-        media = VideoMedia(
-            id=1, src=1,
-            start=100, duration=200,
-            media_start=50, media_duration=150
-        )
+        media = VideoMedia(id=1, src=1, start=100, duration=200, media_start=50, media_duration=150)
 
         scaled = media.scale_temporal(2.0)
 
@@ -161,9 +154,7 @@ class TestVideoMedia:
     def test_scale_temporal_with_string_media_values(self):
         """Test temporal scaling with string media values."""
         media = VideoMedia(
-            id=1, src=1,
-            start=100, duration=200,
-            media_start="auto", media_duration="full"
+            id=1, src=1, start=100, duration=200, media_start="auto", media_duration="full"
         )
 
         scaled = media.scale_temporal(2.0)
@@ -177,15 +168,16 @@ class TestVideoMedia:
     def test_scale_temporal_with_keyframes(self):
         """Test temporal scaling with keyframes."""
         media = VideoMedia(
-            id=1, src=1,
+            id=1,
+            src=1,
             parameters={
                 "opacity": {
                     "keyframes": [
                         {"time": 100, "value": 0.0},
-                        {"time": 500, "endTime": 1000, "duration": 500, "value": 1.0}
+                        {"time": 500, "endTime": 1000, "duration": 500, "value": 1.0},
                     ]
                 }
-            }
+            },
         )
 
         scaled = media.scale_temporal(2.0)
@@ -199,15 +191,16 @@ class TestVideoMedia:
     def test_scale_temporal_keyframes_with_non_numeric_values(self):
         """Test temporal scaling ignores non-numeric keyframe values."""
         media = VideoMedia(
-            id=1, src=1,
+            id=1,
+            src=1,
             parameters={
                 "test": {
                     "keyframes": [
                         {"time": "auto", "value": 1.0},
-                        {"time": 100, "endTime": "end", "duration": None, "value": 0.5}
+                        {"time": 100, "endTime": "end", "duration": None, "value": 0.5},
                     ]
                 }
-            }
+            },
         )
 
         scaled = media.scale_temporal(2.0)
@@ -223,12 +216,14 @@ class TestVideoMedia:
     def test_scale_preserves_other_fields(self):
         """Test that scaling preserves all other fields."""
         media = VideoMedia(
-            id=1, src=2, track_number=3,
+            id=1,
+            src=2,
+            track_number=3,
             scalar="custom",
             attributes={"visible": True},
             effects=[{"type": "blur"}],
             metadata={"filename": "test.mp4"},
-            animation_tracks={"position": []}
+            animation_tracks={"position": []},
         )
 
         spatial_scaled = media.scale_spatial(2.0)
@@ -263,10 +258,7 @@ class TestAudioMedia:
 
     def test_scale_spatial_no_changes(self):
         """Test spatial scaling doesn't change audio parameters."""
-        media = AudioMedia(
-            id=1, src=1,
-            parameters={"volume": 0.8, "translation0": 100}
-        )
+        media = AudioMedia(id=1, src=1, parameters={"volume": 0.8, "translation0": 100})
 
         scaled = media.scale_spatial(2.0)
 
@@ -275,11 +267,7 @@ class TestAudioMedia:
 
     def test_scale_temporal_preserves_duration(self):
         """Test temporal scaling preserves audio duration."""
-        media = AudioMedia(
-            id=1, src=1,
-            start=100, duration=200,
-            media_start=50, media_duration=150
-        )
+        media = AudioMedia(id=1, src=1, start=100, duration=200, media_start=50, media_duration=150)
 
         scaled = media.scale_temporal(2.0)
 
@@ -293,15 +281,11 @@ class TestAudioMedia:
     def test_scale_temporal_with_keyframes(self):
         """Test temporal scaling of audio keyframes (e.g., volume fades)."""
         media = AudioMedia(
-            id=1, src=1,
+            id=1,
+            src=1,
             parameters={
-                "volume": {
-                    "keyframes": [
-                        {"time": 100, "value": 0.0},
-                        {"time": 500, "value": 1.0}
-                    ]
-                }
-            }
+                "volume": {"keyframes": [{"time": 100, "value": 0.0}, {"time": 500, "value": 1.0}]}
+            },
         )
 
         scaled = media.scale_temporal(2.0)
@@ -349,10 +333,7 @@ class TestImageMedia:
 
     def test_scale_spatial(self):
         """Test spatial scaling of image media."""
-        media = ImageMedia(
-            id=1, src=1,
-            parameters={"translation0": 100, "scale0": 1.5}
-        )
+        media = ImageMedia(id=1, src=1, parameters={"translation0": 100, "scale0": 1.5})
 
         scaled = media.scale_spatial(2.0)
 
@@ -361,11 +342,7 @@ class TestImageMedia:
 
     def test_scale_temporal_with_trim(self):
         """Test temporal scaling includes trim_start_sum."""
-        media = ImageMedia(
-            id=1, src=1,
-            start=100, duration=200,
-            trim_start_sum=50
-        )
+        media = ImageMedia(id=1, src=1, start=100, duration=200, trim_start_sum=50)
 
         scaled = media.scale_temporal(2.0)
 
@@ -389,10 +366,7 @@ class TestCallout:
 
     def test_to_dict_with_definition(self):
         """Test to_dict includes definition."""
-        callout = Callout(
-            id=1, src=0,
-            definition={"kind": "text", "text": "Hello"}
-        )
+        callout = Callout(id=1, src=0, definition={"kind": "text", "text": "Hello"})
         result = callout.to_dict()
 
         assert result["def"] == {"kind": "text", "text": "Hello"}
@@ -417,12 +391,7 @@ class TestCallout:
 
     def test_text_class_method_with_style(self):
         """Test Callout.text class method with style parameters."""
-        callout = Callout.text(
-            "Styled Text",
-            font_size=36,
-            color="#FF0000",
-            weight="bold"
-        )
+        callout = Callout.text("Styled Text", font_size=36, color="#FF0000", weight="bold")
 
         assert callout.definition["text"] == "Styled Text"
         assert callout.definition["font-size"] == 36
@@ -432,15 +401,16 @@ class TestCallout:
     def test_scale_spatial_definition(self):
         """Test spatial scaling of callout definition."""
         callout = Callout(
-            id=1, src=0,
+            id=1,
+            src=0,
             definition={
                 "width": 100,
                 "height": 50,
                 "corner-radius": 5,
                 "stroke-width": 2,
                 "text": "Hello",  # Should not be scaled
-                "color": "#FF0000"  # Should not be scaled
-            }
+                "color": "#FF0000",  # Should not be scaled
+            },
         )
 
         scaled = callout.scale_spatial(2.0)
@@ -458,8 +428,9 @@ class TestCallout:
     def test_scale_spatial_missing_definition_keys(self):
         """Test spatial scaling when definition keys are missing."""
         callout = Callout(
-            id=1, src=0,
-            definition={"text": "Hello"}  # No spatial properties
+            id=1,
+            src=0,
+            definition={"text": "Hello"},  # No spatial properties
         )
 
         scaled = callout.scale_spatial(2.0)
@@ -470,16 +441,13 @@ class TestCallout:
     def test_scale_temporal(self):
         """Test temporal scaling of callout."""
         callout = Callout(
-            id=1, src=0,
-            start=100, duration=200,
+            id=1,
+            src=0,
+            start=100,
+            duration=200,
             parameters={
-                "opacity": {
-                    "keyframes": [
-                        {"time": 100, "value": 0.0},
-                        {"time": 200, "value": 1.0}
-                    ]
-                }
-            }
+                "opacity": {"keyframes": [{"time": 100, "value": 0.0}, {"time": 200, "value": 1.0}]}
+            },
         )
 
         scaled = callout.scale_temporal(2.0)
@@ -503,12 +471,9 @@ class TestMediaHelperMethods:
     def test_scale_parameters_with_string_values(self):
         """Test _scale_parameters ignores string values."""
         media = VideoMedia(
-            id=1, src=1,
-            parameters={
-                "translation0": "auto",
-                "scale0": 2.0,
-                "geometryCrop0": "center"
-            }
+            id=1,
+            src=1,
+            parameters={"translation0": "auto", "scale0": 2.0, "geometryCrop0": "center"},
         )
 
         scaled = media.scale_spatial(2.0)
@@ -526,7 +491,7 @@ class TestMediaHelperMethods:
         keyframes = [
             {"time": 0, "value": 100, "ease": "linear"},
             {"time": 1000, "value": 200, "ease": "ease-in-out"},
-            {"time": 2000, "other_field": "test"}  # No value field
+            {"time": 2000, "other_field": "test"},  # No value field
         ]
 
         scaled_keyframes = media._scale_keyframes_spatial(keyframes, 2.0)
@@ -546,7 +511,7 @@ class TestMediaHelperMethods:
             {"time": 100, "endTime": 500, "duration": 400, "value": 1.0},
             {"time": "auto", "value": 0.5},  # Non-numeric time
             {"endTime": 1000, "value": 0.0},  # No time field
-            {"duration": None, "value": 1.0}  # None duration
+            {"duration": None, "value": 1.0},  # None duration
         ]
 
         scaled_keyframes = media._scale_keyframes_temporal(keyframes, 2.0)
@@ -569,12 +534,7 @@ class TestMediaHelperMethods:
     def test_to_dict_empty_collections(self):
         """Test to_dict excludes empty collections."""
         media = VideoMedia(
-            id=1, src=2,
-            attributes={},
-            parameters={},
-            effects=[],
-            metadata={},
-            animation_tracks={}
+            id=1, src=2, attributes={}, parameters={}, effects=[], metadata={}, animation_tracks={}
         )
 
         result = media.to_dict()

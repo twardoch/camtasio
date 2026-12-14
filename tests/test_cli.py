@@ -305,57 +305,55 @@ class TestModernCLI:
                 "id": "media1",
                 "name": "Video1.mp4",
                 "_type": "VideoSource",
-                "src": "/fake/path/video1.mp4"
+                "src": "/fake/path/video1.mp4",
             },
             {
                 "id": "media2",
                 "name": "Audio1.wav",
                 "_type": "AudioSource",
-                "src": "/fake/path/audio1.wav"
-            }
+                "src": "/fake/path/audio1.wav",
+            },
         ]
 
         # Add timeline with tracks
         data["timeline"] = {
             "sceneTrack": {
-                "scenes": [{
-                    "csml": {
-                        "tracks": [
-                            {
-                                "trackType": "video",
-                                "medias": [
-                                    {
-                                        "name": "Video Clip",
-                                        "src": "media1",
-                                        "start": 1000,
-                                        "duration": 5000
-                                    }
-                                ]
-                            },
-                            {
-                                "trackType": "audio",
-                                "medias": [
-                                    {
-                                        "name": "Audio Clip",
-                                        "src": "media2",
-                                        "start": 0,
-                                        "duration": 6000
-                                    }
-                                ]
-                            }
-                        ]
+                "scenes": [
+                    {
+                        "csml": {
+                            "tracks": [
+                                {
+                                    "trackType": "video",
+                                    "medias": [
+                                        {
+                                            "name": "Video Clip",
+                                            "src": "media1",
+                                            "start": 1000,
+                                            "duration": 5000,
+                                        }
+                                    ],
+                                },
+                                {
+                                    "trackType": "audio",
+                                    "medias": [
+                                        {
+                                            "name": "Audio Clip",
+                                            "src": "media2",
+                                            "start": 0,
+                                            "duration": 6000,
+                                        }
+                                    ],
+                                },
+                            ]
+                        }
                     }
-                }],
-                "timeline": {
-                    "width": 1920,
-                    "height": 1080,
-                    "framerate": 30
-                }
+                ],
+                "timeline": {"width": 1920, "height": 1080, "framerate": 30},
             },
             "markers": [
                 {"name": "Start", "time": 0, "type": "marker"},
-                {"name": "End", "time": 6000, "type": "marker"}
-            ]
+                {"name": "End", "time": 6000, "type": "marker"},
+            ],
         }
 
         with tempfile.NamedTemporaryFile(
@@ -486,8 +484,13 @@ class TestModernCLI:
         output_path = test_project_with_media.parent / "timescaled_no_audio.tscproj"
 
         try:
-            cli.timescale(str(test_project_with_media), 2.0, str(output_path),
-                         backup=False, preserve_audio=False)
+            cli.timescale(
+                str(test_project_with_media),
+                2.0,
+                str(output_path),
+                backup=False,
+                preserve_audio=False,
+            )
 
             captured = capsys.readouterr()
             assert "Scaled timeline by 2.0x" in captured.out
@@ -616,10 +619,12 @@ class TestModernCLI:
     def test_media_replace(self, cli, test_project_with_media, capsys):
         """Test media_replace command."""
         try:
-            cli.media_replace(str(test_project_with_media),
-                            "/fake/path/video1.mp4",
-                            "/new/path/video1.mp4",
-                            backup=False)
+            cli.media_replace(
+                str(test_project_with_media),
+                "/fake/path/video1.mp4",
+                "/new/path/video1.mp4",
+                backup=False,
+            )
 
             captured = capsys.readouterr()
             assert "Replaced 1 instances" in captured.out
@@ -642,10 +647,9 @@ class TestModernCLI:
     def test_media_replace_not_found(self, cli, test_project_with_media, capsys):
         """Test media_replace with path not found."""
         try:
-            cli.media_replace(str(test_project_with_media),
-                            "/nonexistent/path.mp4",
-                            "/new/path.mp4",
-                            backup=False)
+            cli.media_replace(
+                str(test_project_with_media), "/nonexistent/path.mp4", "/new/path.mp4", backup=False
+            )
 
             captured = capsys.readouterr()
             assert "No instances of" in captured.out
@@ -653,7 +657,7 @@ class TestModernCLI:
         finally:
             test_project_with_media.unlink(missing_ok=True)
 
-    @patch('builtins.input', return_value='n')
+    @patch("builtins.input", return_value="n")
     def test_media_rm_cancelled(self, mock_input, cli, test_project_with_media, capsys):
         """Test media_rm command cancelled by user."""
         try:
@@ -661,7 +665,10 @@ class TestModernCLI:
             captured = capsys.readouterr()
 
             # Should show unused media but be cancelled
-            assert "Remove Unused Media" in captured.out or "No unused media items found" in captured.out
+            assert (
+                "Remove Unused Media" in captured.out
+                or "No unused media items found" in captured.out
+            )
 
         finally:
             test_project_with_media.unlink(missing_ok=True)

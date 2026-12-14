@@ -1,7 +1,6 @@
 # this_file: tests/test_factory.py
 """Tests for factory functions."""
 
-
 from camtasio.models.factory import create_media_from_dict, detect_media_type
 from camtasio.models.media import AudioMedia, Callout, ImageMedia, VideoMedia
 
@@ -25,7 +24,7 @@ class TestCreateMediaFromDict:
             "parameters": {"opacity": 1.0},
             "effects": [],
             "metadata": {"filename": "video.mp4"},
-            "animationTracks": {}
+            "animationTracks": {},
         }
 
         media = create_media_from_dict(data)
@@ -40,13 +39,7 @@ class TestCreateMediaFromDict:
 
     def test_create_video_media_screen_recording(self):
         """Test creating VideoMedia from ScreenVMFile type."""
-        data = {
-            "_type": "ScreenVMFile",
-            "id": 2,
-            "src": 3,
-            "start": 2000,
-            "duration": 3000
-        }
+        data = {"_type": "ScreenVMFile", "id": 2, "src": 3, "start": 2000, "duration": 3000}
 
         media = create_media_from_dict(data)
 
@@ -64,7 +57,7 @@ class TestCreateMediaFromDict:
             "src": 4,
             "channelNumber": "0,1",
             "start": 500,
-            "duration": 4000
+            "duration": 4000,
         }
 
         media = create_media_from_dict(data)
@@ -78,11 +71,7 @@ class TestCreateMediaFromDict:
 
     def test_create_audio_media_default_channel(self):
         """Test creating AudioMedia with default channel number."""
-        data = {
-            "_type": "AMFile",
-            "id": 4,
-            "src": 5
-        }
+        data = {"_type": "AMFile", "id": 4, "src": 5}
 
         media = create_media_from_dict(data)
 
@@ -91,13 +80,7 @@ class TestCreateMediaFromDict:
 
     def test_create_image_media(self):
         """Test creating ImageMedia from IMFile type."""
-        data = {
-            "_type": "IMFile",
-            "id": 5,
-            "src": 6,
-            "trimStartSum": 100,
-            "duration": 2000
-        }
+        data = {"_type": "IMFile", "id": 5, "src": 6, "trimStartSum": 100, "duration": 2000}
 
         media = create_media_from_dict(data)
 
@@ -109,11 +92,7 @@ class TestCreateMediaFromDict:
 
     def test_create_image_media_default_trim(self):
         """Test creating ImageMedia with default trim start sum."""
-        data = {
-            "_type": "IMFile",
-            "id": 6,
-            "src": 7
-        }
+        data = {"_type": "IMFile", "id": 6, "src": 7}
 
         media = create_media_from_dict(data)
 
@@ -126,11 +105,8 @@ class TestCreateMediaFromDict:
             "_type": "Callout",
             "id": 7,
             "src": 8,
-            "def": {
-                "type": "text",
-                "content": "Hello World"
-            },
-            "duration": 3000
+            "def": {"type": "text", "content": "Hello World"},
+            "duration": 3000,
         }
 
         media = create_media_from_dict(data)
@@ -143,12 +119,7 @@ class TestCreateMediaFromDict:
 
     def test_create_unified_media(self):
         """Test creating VideoMedia from UnifiedMedia type."""
-        data = {
-            "_type": "UnifiedMedia",
-            "id": 8,
-            "src": 9,
-            "duration": 6000
-        }
+        data = {"_type": "UnifiedMedia", "id": 8, "src": 9, "duration": 6000}
 
         media = create_media_from_dict(data)
 
@@ -159,12 +130,7 @@ class TestCreateMediaFromDict:
 
     def test_create_group_media(self):
         """Test creating VideoMedia from Group type."""
-        data = {
-            "_type": "Group",
-            "id": 9,
-            "src": 10,
-            "duration": 7000
-        }
+        data = {"_type": "Group", "id": 9, "src": 10, "duration": 7000}
 
         media = create_media_from_dict(data)
 
@@ -175,12 +141,7 @@ class TestCreateMediaFromDict:
 
     def test_create_stitched_media(self):
         """Test creating VideoMedia from StitchedMedia type."""
-        data = {
-            "_type": "StitchedMedia",
-            "id": 10,
-            "src": 11,
-            "duration": 8000
-        }
+        data = {"_type": "StitchedMedia", "id": 10, "src": 11, "duration": 8000}
 
         media = create_media_from_dict(data)
 
@@ -191,12 +152,7 @@ class TestCreateMediaFromDict:
 
     def test_create_unknown_media_type(self):
         """Test creating VideoMedia from unknown type (default)."""
-        data = {
-            "_type": "UnknownType",
-            "id": 11,
-            "src": 12,
-            "duration": 1000
-        }
+        data = {"_type": "UnknownType", "id": 11, "src": 12, "duration": 1000}
 
         media = create_media_from_dict(data)
 
@@ -208,11 +164,7 @@ class TestCreateMediaFromDict:
 
     def test_create_media_missing_type(self):
         """Test creating VideoMedia when _type is missing."""
-        data = {
-            "id": 12,
-            "src": 13,
-            "duration": 1500
-        }
+        data = {"id": 12, "src": 13, "duration": 1500}
 
         media = create_media_from_dict(data)
 
@@ -224,9 +176,7 @@ class TestCreateMediaFromDict:
 
     def test_create_media_with_default_values(self):
         """Test creating media with minimal data (default values)."""
-        data = {
-            "_type": "VMFile"
-        }
+        data = {"_type": "VMFile"}
 
         media = create_media_from_dict(data)
 
@@ -250,29 +200,18 @@ class TestCreateMediaFromDict:
         data = {
             "_type": "VMFile",
             "id": 13,
-            "attributes": {
-                "visible": True,
-                "locked": False,
-                "color": "#FF0000"
-            },
-            "parameters": {
-                "opacity": 0.8,
-                "volume": 0.5,
-                "scale": 1.2
-            },
-            "effects": [
-                {"type": "blur", "intensity": 0.5},
-                {"type": "sharpen", "amount": 0.3}
-            ],
+            "attributes": {"visible": True, "locked": False, "color": "#FF0000"},
+            "parameters": {"opacity": 0.8, "volume": 0.5, "scale": 1.2},
+            "effects": [{"type": "blur", "intensity": 0.5}, {"type": "sharpen", "amount": 0.3}],
             "metadata": {
                 "filename": "complex_video.mp4",
                 "resolution": "1920x1080",
-                "framerate": 30
+                "framerate": 30,
             },
             "animationTracks": {
                 "position": [{"time": 0, "x": 100, "y": 200}],
-                "scale": [{"time": 1000, "value": 1.5}]
-            }
+                "scale": [{"time": 1000, "value": 1.5}],
+            },
         }
 
         media = create_media_from_dict(data)
@@ -298,7 +237,7 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"type": 0},  # Video track
-                {"type": 2}   # Audio track
+                {"type": 2},  # Audio track
             ]
         }
 
@@ -310,11 +249,9 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"type": 0},  # Video track
-                {"type": 2}   # Audio track
+                {"type": 2},  # Audio track
             ],
-            "metadata": {
-                "IsScreenRecording": True
-            }
+            "metadata": {"IsScreenRecording": True},
         }
 
         media_type = detect_media_type(source_item)
@@ -326,9 +263,7 @@ class TestDetectMediaType:
             "sourceTracks": [
                 {"type": 0}  # Video track
             ],
-            "metadata": {
-                "IsScreenRecording": False
-            }
+            "metadata": {"IsScreenRecording": False},
         }
 
         media_type = detect_media_type(source_item)
@@ -362,7 +297,7 @@ class TestDetectMediaType:
             "sourceTracks": [
                 {"type": 1},  # Image track
                 {"type": 0},  # Video track (should win)
-                {"type": 2}   # Audio track
+                {"type": 2},  # Audio track
             ]
         }
 
@@ -374,7 +309,7 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"type": 2},  # Audio track
-                {"type": 1}   # Image track (should win)
+                {"type": 1},  # Image track (should win)
             ]
         }
 
@@ -386,7 +321,7 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"type": 99},  # Unknown track type
-                {"type": 42}   # Another unknown type
+                {"type": 42},  # Another unknown type
             ]
         }
 
@@ -395,9 +330,7 @@ class TestDetectMediaType:
 
     def test_detect_empty_source_tracks(self):
         """Test detecting media with empty source tracks."""
-        source_item = {
-            "sourceTracks": []
-        }
+        source_item = {"sourceTracks": []}
 
         media_type = detect_media_type(source_item)
         assert media_type == "VMFile"  # Default to video
@@ -414,7 +347,7 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"name": "track1"},  # Missing type field
-                {"duration": 5000}   # Missing type field
+                {"duration": 5000},  # Missing type field
             ]
         }
 
@@ -426,7 +359,7 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"type": -1},  # Default/unspecified type
-                {"type": -1}
+                {"type": -1},
             ]
         }
 
@@ -438,8 +371,8 @@ class TestDetectMediaType:
         source_item = {
             "sourceTracks": [
                 {"type": -1},  # Invalid/default
-                {"type": 2},   # Audio (valid)
-                {"type": 99}   # Unknown
+                {"type": 2},  # Audio (valid)
+                {"type": 99},  # Unknown
             ]
         }
 
@@ -452,10 +385,7 @@ class TestDetectMediaType:
             "sourceTracks": [
                 {"type": 0}  # Video track
             ],
-            "metadata": {
-                "filename": "video.mp4",
-                "duration": 30000
-            }
+            "metadata": {"filename": "video.mp4", "duration": 30000},
         }
 
         media_type = detect_media_type(source_item)

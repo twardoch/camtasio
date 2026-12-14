@@ -233,15 +233,19 @@ class PropertyTransformer:
                         # Special handling for keyframes list
                         result[key] = [
                             {
-                                k: int(v * self.config.factor) if k == "time" and isinstance(v, int | float) else v
+                                k: int(v * self.config.factor)
+                                if k == "time" and isinstance(v, int | float)
+                                else v
                                 for k, v in item.items()
                             }
                             if isinstance(item, dict)
                             else item
                             for item in value
                         ]
-                    elif current_type is not None and should_scale_temporal(current_type, key) and isinstance(
-                        value, int | float
+                    elif (
+                        current_type is not None
+                        and should_scale_temporal(current_type, key)
+                        and isinstance(value, int | float)
                     ):
                         result[key] = int(value * self.config.factor)
                     elif isinstance(value, dict | list):

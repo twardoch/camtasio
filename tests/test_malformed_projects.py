@@ -42,12 +42,7 @@ class TestMalformedProjects:
     def test_missing_required_fields(self):
         """Test loading project missing required fields."""
         # Missing width and height
-        data = {
-            "version": "9.0",
-            "editRate": 705600000,
-            "sourceBin": [],
-            "timeline": {"id": 1}
-        }
+        data = {"version": "9.0", "editRate": 705600000, "sourceBin": [], "timeline": {"id": 1}}
 
         with tempfile.NamedTemporaryFile(mode="w", suffix=".tscproj", delete=False) as f:
             json.dump(data, f)
@@ -73,7 +68,7 @@ class TestMalformedProjects:
             "width": "1920",  # Should be int
             "height": True,  # Should be int
             "sourceBin": "not a list",  # Should be list
-            "timeline": []  # Should be dict
+            "timeline": [],  # Should be dict
         }
 
         loader = ProjectLoader()
@@ -109,7 +104,7 @@ class TestMalformedProjects:
                         }
                     ]
                 }
-            }
+            },
         }
 
         loader = ProjectLoader(strict_version_check=False)
@@ -133,12 +128,7 @@ class TestMalformedProjects:
             "width": 1920,
             "height": 1080,
             "sourceBin": [],
-            "timeline": {
-                "id": 1,
-                "sceneTrack": {
-                    "scenes": []
-                }
-            }
+            "timeline": {"id": 1, "sceneTrack": {"scenes": []}},
         }
 
         # Add a reference that could cause issues if not handled properly
@@ -164,12 +154,14 @@ class TestMalformedProjects:
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "duration": 999999999999999999,  # Extremely long duration
-                        "csml": {"tracks": []}
-                    }]
-                }
-            }
+                    "scenes": [
+                        {
+                            "duration": 999999999999999999,  # Extremely long duration
+                            "csml": {"tracks": []},
+                        }
+                    ]
+                },
+            },
         }
 
         loader = ProjectLoader()
@@ -189,7 +181,7 @@ class TestMalformedProjects:
             "sourceBin": None,  # null sourceBin
             "timeline": {
                 "sceneTrack": None  # null sceneTrack
-            }
+            },
         }
 
         loader = ProjectLoader(strict_version_check=False)
@@ -208,10 +200,12 @@ class TestMalformedProjects:
             "title": "Test 🎬 Project 测试",
             "author": "Author with émojis 🤖",
             "sourceBin": [],
-            "timeline": {"id": 1, "sceneTrack": {"scenes": []}}
+            "timeline": {"id": 1, "sceneTrack": {"scenes": []}},
         }
 
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", suffix=".tscproj", delete=False) as f:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", suffix=".tscproj", delete=False
+        ) as f:
             json.dump(data, f, ensure_ascii=False)
             temp_path = Path(f.name)
 
@@ -236,6 +230,7 @@ class TestMalformedProjects:
         try:
             # Remove read permissions
             import os
+
             os.chmod(temp_path, 0o000)
 
             loader = ProjectLoader()
@@ -247,6 +242,7 @@ class TestMalformedProjects:
         finally:
             # Restore permissions to delete
             import os
+
             os.chmod(temp_path, 0o644)
             temp_path.unlink()
 
@@ -270,7 +266,7 @@ class TestMalformedProjects:
         """Test attempting to load a binary file."""
         with tempfile.NamedTemporaryFile(suffix=".tscproj", delete=False) as f:
             # Write binary data
-            f.write(b'\x00\x01\x02\x03\x04\x05')
+            f.write(b"\x00\x01\x02\x03\x04\x05")
             temp_path = Path(f.name)
 
         try:

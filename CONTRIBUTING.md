@@ -12,23 +12,27 @@ This document explains how to contribute to Camtasio.
 ### Setting up the Development Environment
 
 1. Fork and clone the repository:
+
 ```bash
 git clone https://github.com/yourusername/camtasio.git
 cd camtasio
 ```
 
 2. Create a virtual environment and install dependencies:
+
 ```bash
 uv venv
 uv sync
 ```
 
 3. Install the package in development mode:
+
 ```bash
 uv pip install -e .
 ```
 
 4. Verify the installation:
+
 ```bash
 camtasio version
 ```
@@ -39,7 +43,7 @@ camtasio version
 
 Code quality is enforced through:
 
-- **Linting & Formatting**: `ruff`  
+- **Linting & Formatting**: `ruff`
 - **Type Checking**: `mypy` with strict mode
 - **Testing**: `pytest` with coverage reporting
 - **Dependency Management**: `uv`
@@ -47,11 +51,13 @@ Code quality is enforced through:
 ### Before Making Changes
 
 1. Create a new branch:
+
 ```bash
 git checkout -b feature/your-feature-name
 ```
 
 2. Run quality checks:
+
 ```bash
 # Format code
 uv run ruff format .
@@ -70,13 +76,14 @@ uv run pytest
 
 1. **Write Tests First**: Add tests before implementing new functionality.
 
-2. **Follow Code Style**: 
+1. **Follow Code Style**:
+
    - Use type hints for all function parameters and return values
    - Write clear docstrings
    - Keep functions single-purpose
    - Use modern Python features (f-strings, pathlib, dataclasses, etc.)
 
-3. **Add Documentation**: Update docstrings, README examples, and add usage examples for new features.
+1. **Add Documentation**: Update docstrings, README examples, and add usage examples for new features.
 
 ### Testing
 
@@ -130,15 +137,17 @@ uv run pytest --cov=src/camtasio --cov-fail-under=80
 
 1. **Update Documentation**: README, docstrings, CHANGELOG.
 
-2. **Add Tests**: New code needs tests.
+1. **Add Tests**: New code needs tests.
 
-3. **Quality Checks**: All must pass:
+1. **Quality Checks**: All must pass:
+
    - All tests pass
    - Coverage >80%
    - Zero ruff violations
    - Zero mypy errors
 
-4. **Create Pull Request**: 
+1. **Create Pull Request**:
+
    - Clear title
    - Reference issues
    - Describe changes
@@ -200,44 +209,44 @@ src/camtasio/
 ### Adding New Features
 
 1. **Domain Models**: Add to `models/` with type hints and validation
-2. **Operations**: Add to `operations/` 
-3. **CLI Commands**: Add to `cli/app.py`
-4. **Tests**: Cover normal use, edge cases, and errors
+1. **Operations**: Add to `operations/`
+1. **CLI Commands**: Add to `cli/app.py`
+1. **Tests**: Cover normal use, edge cases, and errors
 
 ## Common Tasks
 
 ### Adding a New CLI Command
 
 1. Add method to `CamtasioCLI` in `src/camtasio/cli/app.py`
-2. Use `rich.console` for output
-3. Handle errors with clear messages
-4. Add tests to `tests/test_cli.py`
-5. Update README.md command reference
+1. Use `rich.console` for output
+1. Handle errors with clear messages
+1. Add tests to `tests/test_cli.py`
+1. Update README.md command reference
 
 ### Adding a New Model
 
 1. Create model in `src/camtasio/models/`
-2. Use `@dataclass` with type hints
-3. Implement `to_dict()` and `from_dict()` for serialization
-4. Export in `models/__init__.py`
-5. Export in main `__init__.py`
-6. Add tests
+1. Use `@dataclass` with type hints
+1. Implement `to_dict()` and `from_dict()` for serialization
+1. Export in `models/__init__.py`
+1. Export in main `__init__.py`
+1. Add tests
 
 ### Fixing a Bug
 
 1. Write test that reproduces the bug
-2. Fix bug and ensure test passes
-3. Add regression tests
-4. Update CHANGELOG.md
+1. Fix bug and ensure test passes
+1. Add regression tests
+1. Update CHANGELOG.md
 
 ## Release Process
 
 Camtasio uses semantic versioning:
 
 1. **Version Numbering**: `MAJOR.MINOR.PATCH` (e.g., 1.2.3)
-2. **Git Tags**: `git tag v1.2.3`
-3. **Automatic Building**: hatch + hatch-vcs handles versioning
-4. **Release Notes**: Update CHANGELOG.md
+1. **Git Tags**: `git tag v1.2.3`
+1. **Automatic Building**: hatch + hatch-vcs handles versioning
+1. **Release Notes**: Update CHANGELOG.md
 
 ## Getting Help
 

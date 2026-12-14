@@ -23,11 +23,13 @@ Camtasia uses a standard 2D coordinate system:
 ## Canvas vs. Media Coordinates
 
 ### Canvas Space
+
 - Defined by root `width` and `height`
 - All visible content rendered within
 - Media can extend beyond canvas (cropped)
 
 ### Media Space
+
 - Each media item has its own coordinate space
 - Transformations applied relative to media center
 - Original dimensions preserved in `sourceBin`
@@ -41,18 +43,22 @@ Rectangle arrays define bounding boxes:
 ```
 
 ### Usage Locations
+
 1. **sourceBin**: Original media dimensions
+
    ```json
    "rect": [0, 0, 1920, 1080]  // Full HD video
    ```
 
-2. **trackRect**: Track-specific dimensions
+1. **trackRect**: Track-specific dimensions
+
    ```json
    "trackRect": [0, 0, 1920, 1080]  // Video track
    "trackRect": [0, 0, 0, 0]        // Audio track
    ```
 
-3. **Callout dimensions**: Size before transforms
+1. **Callout dimensions**: Size before transforms
+
    ```json
    "width": 240.0,
    "height": 180.0
@@ -63,6 +69,7 @@ Rectangle arrays define bounding boxes:
 All visual media supports these transformation parameters:
 
 ### Translation (Position)
+
 ```json
 "parameters": {
   "translation0": 100.0,    // X offset from center
@@ -72,13 +79,14 @@ All visual media supports these transformation parameters:
 
 - **Reference point**: Canvas center
 - **Default**: (0.0, 0.0) = centered on canvas
-- **Calculation**: 
+- **Calculation**:
   ```
   finalX = (canvasWidth / 2) + translation0
   finalY = (canvasHeight / 2) + translation1
   ```
 
 ### Scale
+
 ```json
 "parameters": {
   "scale0": 1.5,    // X scale factor
@@ -91,6 +99,7 @@ All visual media supports these transformation parameters:
 - **Range**: 0.0 to ∞ (practical limit ~10.0)
 
 ### Rotation
+
 ```json
 "parameters": {
   "rotation0": 0.0,    // X-axis rotation (3D tilt)
@@ -104,6 +113,7 @@ All visual media supports these transformation parameters:
 - **Most common**: `rotation2` for 2D rotation
 
 ### Opacity
+
 ```json
 "parameters": {
   "opacity": 0.75    // 75% visible
@@ -132,10 +142,11 @@ Crop edges of media without affecting position:
 ## Transformation Order
 
 Transformations are applied in this order:
+
 1. **Crop** - Remove edges
-2. **Scale** - Resize
-3. **Rotation** - Rotate around center
-4. **Translation** - Position on canvas
+1. **Scale** - Resize
+1. **Rotation** - Rotate around center
+1. **Translation** - Position on canvas
 
 ## Scaling Calculations
 
@@ -218,6 +229,7 @@ Callouts have additional positioning considerations:
 ## Multi-Resolution Support
 
 ### Source Material
+
 ```json
 "sourceBin": [
   {
@@ -228,12 +240,14 @@ Callouts have additional positioning considerations:
 ```
 
 ### Canvas Output
+
 ```json
 "width": 1920.0,   // HD output
 "height": 1080.0
 ```
 
 ### Media Scaling
+
 ```json
 "parameters": {
   "scale0": 0.5,    // Scale 4K to HD
@@ -244,12 +258,14 @@ Callouts have additional positioning considerations:
 ## Common Positioning Patterns
 
 ### Center on Canvas
+
 ```json
 "translation0": 0.0,
 "translation1": 0.0
 ```
 
 ### Top-Left Corner
+
 ```json
 // For 1920x1080 canvas, 640x480 media
 "translation0": -640.0,   // -(canvasWidth/2 - mediaWidth/2)
@@ -257,6 +273,7 @@ Callouts have additional positioning considerations:
 ```
 
 ### Picture-in-Picture
+
 ```json
 // Small video in corner
 "scale0": 0.25,
@@ -281,21 +298,25 @@ y = (canvasHeight / 2) - (mediaHeight * scale1 / 2)
 ## Best Practices
 
 1. **Aspect Ratio Preservation**
+
    - Keep `scale0` and `scale1` equal
    - Use uniform scaling when resizing projects
    - Calculate scales based on aspect ratios
 
-2. **Resolution Independence**
+1. **Resolution Independence**
+
    - Store original dimensions in sourceBin
    - Use relative scales rather than absolute sizes
    - Design for multiple output resolutions
 
-3. **Performance Optimization**
-   - Avoid extreme scale values (>5.0 or <0.1)
+1. **Performance Optimization**
+
+   - Avoid extreme scale values (>5.0 or \<0.1)
    - Crop before scaling when possible
    - Use appropriate source resolution
 
-4. **Precision**
+1. **Precision**
+
    - Use floating-point for all values
    - Maintain precision during calculations
    - Round only for final pixel output
@@ -305,12 +326,12 @@ y = (canvasHeight / 2) - (mediaHeight * scale1 / 2)
 To debug positioning:
 
 1. Check canvas dimensions
-2. Verify source media dimensions
-3. Calculate expected position:
+1. Verify source media dimensions
+1. Calculate expected position:
    ```
    expectedX = canvasWidth/2 + translation0
    expectedY = canvasHeight/2 + translation1
    ```
-4. Account for scale factors
-5. Check for crop values
-6. Verify transformation order
+1. Account for scale factors
+1. Check for crop values
+1. Verify transformation order

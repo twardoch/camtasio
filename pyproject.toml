@@ -4,12 +4,8 @@ description = "Python toolkit for programmatically manipulating Camtasia project
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [
-  { name = "Adam Twardoch", email = "adam+github@twardoch.com" },
-]
-maintainers = [
-  { name = "Adam Twardoch", email = "adam+github@twardoch.com" },
-]
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
+maintainers = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 keywords = ["automation", "camtasia", "cmproj", "editing", "tscproj", "video"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -68,17 +64,10 @@ parallel = true
 camtasio = ["src/camtasio", "*/camtasio/src/camtasio"]
 
 [tool.coverage.report]
-exclude_lines = [
-  "no cov",
-  "if __name__ == .__main__.:",
-  "if TYPE_CHECKING:",
-]
+exclude_lines = ["no cov", "if __name__ == .__main__.:", "if TYPE_CHECKING:"]
 
 [tool.hatch.envs.hatch-test]
-extra-dependencies = [
-  "pytest-cov>=4.1.0",
-  "hypothesis>=6.0.0",
-]
+extra-dependencies = ["pytest-cov>=4.1.0", "hypothesis>=6.0.0"]
 
 [tool.hatch.version]
 source = "vcs"
@@ -87,9 +76,7 @@ source = "vcs"
 version-file = "src/camtasio/_version.py"
 
 [tool.hatch.build.targets.sdist]
-include = [
-  "/src",
-]
+include = ["/src"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/camtasio"]
@@ -123,22 +110,21 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = [
-  "E",  # pycodestyle errors
-  "W",  # pycodestyle warnings
-  "F",  # pyflakes
-  "I",  # isort
-  "B",  # flake8-bugbear
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
   "UP",  # pyupgrade
-  "N",  # pep8-naming
-  "RUF",  # Ruff-specific rules
+  "N",   # pep8-naming
+  "RUF", # Ruff-specific rules
 ]
 ignore = [
-  "E501",  # line too long (handled by formatter)
+  "E501", # line too long (handled by formatter)
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401"]  # imported but unused
+"__init__.py" = ["F401"] # imported but unused
 
 [tool.ruff.lint.isort]
 known-first-party = ["camtasio"]
-

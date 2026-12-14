@@ -20,7 +20,7 @@ class TestSpatialScaling:
 
         # Test different scale factors
         test_cases = [
-            (0.5, 960, 540),    # Scale down
+            (0.5, 960, 540),  # Scale down
             (1.0, 1920, 1080),  # No change
             (2.0, 3840, 2160),  # Scale up
             (1.5, 2880, 1620),  # Fractional scale
@@ -77,9 +77,9 @@ class TestSpatialScaling:
         # Test various aspect ratios
         test_cases = [
             (1920, 1080),  # 16:9
-            (1280, 720),   # 16:9
+            (1280, 720),  # 16:9
             (1920, 1200),  # 16:10
-            (1024, 768),   # 4:3
+            (1024, 768),  # 4:3
             (2560, 1080),  # 21:9 ultrawide
         ]
 
@@ -106,30 +106,38 @@ class TestSpatialScaling:
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "csml": {
-                            "tracks": [{
-                                "medias": [{
-                                    "_type": "VMFile",
-                                    "parameters": {
-                                        "translation0": 100,
-                                        "translation1": 200,
-                                        "scale0": 1.0,
-                                        "scale1": 1.0,
+                    "scenes": [
+                        {
+                            "csml": {
+                                "tracks": [
+                                    {
+                                        "medias": [
+                                            {
+                                                "_type": "VMFile",
+                                                "parameters": {
+                                                    "translation0": 100,
+                                                    "translation1": 200,
+                                                    "scale0": 1.0,
+                                                    "scale1": 1.0,
+                                                },
+                                            }
+                                        ]
                                     }
-                                }]
-                            }]
+                                ]
+                            }
                         }
-                    }]
-                }
-            }
+                    ]
+                },
+            },
         }
 
         config = TransformConfig(TransformType.SPATIAL, factor=2.0)
         transformer = PropertyTransformer(config)
         scaled = transformer.transform_dict(project_data)
 
-        media_params = scaled["timeline"]["sceneTrack"]["scenes"][0]["csml"]["tracks"][0]["medias"][0]["parameters"]
+        media_params = scaled["timeline"]["sceneTrack"]["scenes"][0]["csml"]["tracks"][0]["medias"][
+            0
+        ]["parameters"]
         assert media_params["translation0"] == 200
         assert media_params["translation1"] == 400
         assert media_params["scale0"] == 2.0  # Scale values are also scaled
@@ -143,14 +151,13 @@ class TestSpatialScaling:
             "width": 1920,
             "height": 1080,
             "videoFormatFrameRate": 30,
-            "sourceBin": [{
-                "rect": [0, 0, 1920, 1080],
-                "sourceTracks": [{
-                    "trackRect": [0, 0, 1920, 1080],
-                    "range": [0, 100, 0, 50]
-                }]
-            }],
-            "timeline": {"id": 1, "sceneTrack": {"scenes": []}}
+            "sourceBin": [
+                {
+                    "rect": [0, 0, 1920, 1080],
+                    "sourceTracks": [{"trackRect": [0, 0, 1920, 1080], "range": [0, 100, 0, 50]}],
+                }
+            ],
+            "timeline": {"id": 1, "sceneTrack": {"scenes": []}},
         }
 
         config = TransformConfig(TransformType.SPATIAL, factor=2.0)
@@ -180,26 +187,32 @@ class TestTemporalScaling:
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "csml": {
-                            "tracks": [{
-                                "medias": [{
-                                    "_type": "VMFile",
-                                    "start": 100,
-                                    "duration": 200,
-                                    "markIn": 50,
-                                    "markOut": 250
-                                }]
-                            }]
+                    "scenes": [
+                        {
+                            "csml": {
+                                "tracks": [
+                                    {
+                                        "medias": [
+                                            {
+                                                "_type": "VMFile",
+                                                "start": 100,
+                                                "duration": 200,
+                                                "markIn": 50,
+                                                "markOut": 250,
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
                         }
-                    }]
-                }
-            }
+                    ]
+                },
+            },
         }
 
         test_cases = [
-            (0.5, 50, 100, 25, 125),    # Speed up (half time)
-            (1.0, 100, 200, 50, 250),   # No change
+            (0.5, 50, 100, 25, 125),  # Speed up (half time)
+            (1.0, 100, 200, 50, 250),  # No change
             (2.0, 200, 400, 100, 500),  # Slow down (double time)
         ]
 
@@ -226,26 +239,22 @@ class TestTemporalScaling:
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "csml": {
-                            "tracks": [{
-                                "medias": [
+                    "scenes": [
+                        {
+                            "csml": {
+                                "tracks": [
                                     {
-                                        "_type": "VMFile",
-                                        "start": 100,
-                                        "duration": 200
-                                    },
-                                    {
-                                        "_type": "AMFile",
-                                        "start": 300,
-                                        "duration": 100
+                                        "medias": [
+                                            {"_type": "VMFile", "start": 100, "duration": 200},
+                                            {"_type": "AMFile", "start": 300, "duration": 100},
+                                        ]
                                     }
                                 ]
-                            }]
+                            }
                         }
-                    }]
-                }
-            }
+                    ]
+                },
+            },
         }
 
         # Test with preservation enabled (default)
@@ -286,33 +295,41 @@ class TestTemporalScaling:
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "csml": {
-                            "tracks": [{
-                                "medias": [{
-                                    "_type": "VMFile",
-                                    "parameters": {
-                                        "opacity": {
-                                            "keyframes": [
-                                                {"time": 0, "value": 0.0},
-                                                {"time": 100, "value": 1.0},
-                                                {"time": 200, "value": 0.5}
-                                            ]
-                                        }
+                    "scenes": [
+                        {
+                            "csml": {
+                                "tracks": [
+                                    {
+                                        "medias": [
+                                            {
+                                                "_type": "VMFile",
+                                                "parameters": {
+                                                    "opacity": {
+                                                        "keyframes": [
+                                                            {"time": 0, "value": 0.0},
+                                                            {"time": 100, "value": 1.0},
+                                                            {"time": 200, "value": 0.5},
+                                                        ]
+                                                    }
+                                                },
+                                            }
+                                        ]
                                     }
-                                }]
-                            }]
+                                ]
+                            }
                         }
-                    }]
-                }
-            }
+                    ]
+                },
+            },
         }
 
         config = TransformConfig(TransformType.TEMPORAL, factor=2.0)
         transformer = PropertyTransformer(config)
         scaled = transformer.transform_dict(project_data)
 
-        keyframes = scaled["timeline"]["sceneTrack"]["scenes"][0]["csml"]["tracks"][0]["medias"][0]["parameters"]["opacity"]["keyframes"]
+        keyframes = scaled["timeline"]["sceneTrack"]["scenes"][0]["csml"]["tracks"][0]["medias"][0][
+            "parameters"
+        ]["opacity"]["keyframes"]
 
         # Times scaled, values unchanged
         assert keyframes[0]["time"] == 0
@@ -332,7 +349,7 @@ class TestTemporalScaling:
                 "height": 1080,
                 "videoFormatFrameRate": 30,
                 "sourceBin": [],
-                "timeline": {"id": 1, "sceneTrack": {"scenes": []}}
+                "timeline": {"id": 1, "sceneTrack": {"scenes": []}},
             }
 
             # Test spatial scaling
@@ -394,28 +411,30 @@ class TestScalingIntegration:
             "width": 1920,
             "height": 1080,
             "videoFormatFrameRate": 30,
-            "sourceBin": [{
-                "rect": [0, 0, 1920, 1080]
-            }],
+            "sourceBin": [{"rect": [0, 0, 1920, 1080]}],
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "csml": {
-                            "tracks": [{
-                                "medias": [{
-                                    "_type": "VMFile",
-                                    "start": 100,
-                                    "duration": 200,
-                                    "parameters": {
-                                        "translation0": 100
+                    "scenes": [
+                        {
+                            "csml": {
+                                "tracks": [
+                                    {
+                                        "medias": [
+                                            {
+                                                "_type": "VMFile",
+                                                "start": 100,
+                                                "duration": 200,
+                                                "parameters": {"translation0": 100},
+                                            }
+                                        ]
                                     }
-                                }]
-                            }]
+                                ]
+                            }
                         }
-                    }]
-                }
-            }
+                    ]
+                },
+            },
         }
 
         # First apply spatial scaling
@@ -433,7 +452,9 @@ class TestScalingIntegration:
         assert final_scaled["height"] == 2160
         assert final_scaled["sourceBin"][0]["rect"] == [0, 0, 3840, 2160]
 
-        media = final_scaled["timeline"]["sceneTrack"]["scenes"][0]["csml"]["tracks"][0]["medias"][0]
+        media = final_scaled["timeline"]["sceneTrack"]["scenes"][0]["csml"]["tracks"][0]["medias"][
+            0
+        ]
         assert media["start"] == 150  # 100 * 1.5
         assert media["duration"] == 300  # 200 * 1.5
         assert media["parameters"]["translation0"] == 200  # 100 * 2.0
@@ -447,35 +468,24 @@ class TestScalingIntegration:
             "width": 1920,
             "height": 1080,
             "videoFormatFrameRate": 30,
-            "metadata": {
-                "title": "Test Project",
-                "author": "Test Author"
-            },
-            "sourceBin": [{
-                "id": 1,
-                "src": 1,
-                "rect": [0, 0, 1920, 1080]
-            }],
+            "metadata": {"title": "Test Project", "author": "Test Author"},
+            "sourceBin": [{"id": 1, "src": 1, "rect": [0, 0, 1920, 1080]}],
             "timeline": {
                 "id": 1,
                 "sceneTrack": {
-                    "scenes": [{
-                        "duration": 1000,
-                        "csml": {
-                            "tracks": [
-                                {
-                                    "trackIndex": 0,
-                                    "medias": [{"_type": "VMFile", "id": 1}]
-                                },
-                                {
-                                    "trackIndex": 1,
-                                    "medias": [{"_type": "AMFile", "id": 2}]
-                                }
-                            ]
+                    "scenes": [
+                        {
+                            "duration": 1000,
+                            "csml": {
+                                "tracks": [
+                                    {"trackIndex": 0, "medias": [{"_type": "VMFile", "id": 1}]},
+                                    {"trackIndex": 1, "medias": [{"_type": "AMFile", "id": 2}]},
+                                ]
+                            },
                         }
-                    }]
-                }
-            }
+                    ]
+                },
+            },
         }
 
         config = TransformConfig(TransformType.SPATIAL, factor=2.0)

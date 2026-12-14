@@ -2,11 +2,9 @@ site_name: Camtasio Documentation
 site_description: Python toolkit for programmatically manipulating Camtasia project files
 site_author: Terragon Labs
 site_url: https://twardoch.github.io/camtasio/
-
 repo_name: twardoch/camtasio
 repo_url: https://github.com/twardoch/camtasio
 edit_uri: edit/master/src_docs/md/
-
 theme:
   name: material
   palette:
@@ -39,7 +37,6 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-
 plugins:
   - search:
       lang: en
@@ -47,7 +44,6 @@ plugins:
       minify_html: true
   - git-revision-date-localized:
       type: datetime
-
 markdown_extensions:
   - admonition
   - pymdownx.details
@@ -63,25 +59,22 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-
 nav:
   - Home: index.md
   - Getting Started:
-    - Quick Start: quickstart.md
-    - Installation: installation.md
+      - Quick Start: quickstart.md
+      - Installation: installation.md
   - User Guide:
-    - Project Basics: project-basics.md
-    - Timeline Operations: timeline-operations.md
-    - Media Management: media-management.md
-    - Effects & Annotations: effects-annotations.md
+      - Project Basics: project-basics.md
+      - Timeline Operations: timeline-operations.md
+      - Media Management: media-management.md
+      - Effects & Annotations: effects-annotations.md
   - Advanced Topics:
-    - Scaling Operations: scaling-operations.md
-    - Batch Processing: batch-processing.md
-    - File Format Details: file-format.md
-
+      - Scaling Operations: scaling-operations.md
+      - Batch Processing: batch-processing.md
+      - File Format Details: file-format.md
 docs_dir: md
 site_dir: ../docs
-
 extra:
   social:
     - icon: fontawesome/brands/github

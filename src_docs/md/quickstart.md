@@ -231,16 +231,19 @@ Ditch this guide and read the real docs:
 ## Common Issues
 
 ### Project Won't Load
+
 - Make sure the `.cmproj` directory has a `project.tscproj` file
 - Check file permissions
 - Try opening it in Camtasia first (if it's broken there, it's broken everywhere)
 
 ### Scaling Issues
+
 - Old project formats sometimes ignore scaling
 - Backup before scaling (yes, really)
 - Run `project.validate()` to spot problems early
 
 ### Performance Tips
+
 - Use `project.load_lazy()` for quick metadata checks
 - Don't load 50 projects into memory at once
 - Multiprocessing helps with large batches, but don't overdo it

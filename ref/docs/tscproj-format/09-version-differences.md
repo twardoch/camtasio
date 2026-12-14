@@ -21,12 +21,14 @@ Each project file contains two version fields:
 ## Major Format Versions
 
 ### Version 4.0 (Legacy)
+
 - **Camtasia versions**: 2020 and earlier
 - **Edit rate**: 60
 - **Time units**: Basic ticks (60 per second)
 - **Features**: Limited editing capabilities
 
 ### Version 9.0 (Current)
+
 - **Camtasia versions**: 2021 and later
 - **Edit rate**: 705600000
 - **Time units**: High-precision units
@@ -37,6 +39,7 @@ Each project file contains two version fields:
 ### 1. Time Representation
 
 #### Version 4.0
+
 ```json
 {
   "editRate": 60,
@@ -46,6 +49,7 @@ Each project file contains two version fields:
 ```
 
 #### Version 9.0
+
 ```json
 {
   "editRate": 705600000,
@@ -55,6 +59,7 @@ Each project file contains two version fields:
 ```
 
 **Conversion formulas**:
+
 ```
 v9_time = v4_time * (705600000 / 60)
 v4_time = v9_time * (60 / 705600000)
@@ -63,6 +68,7 @@ v4_time = v9_time * (60 / 705600000)
 ### 2. Property Additions
 
 #### New in Version 9.0
+
 ```json
 {
   "allowSubFrameEditing": false,
@@ -72,6 +78,7 @@ v4_time = v9_time * (60 / 705600000)
 ```
 
 These properties:
+
 - Don't exist in v4.0
 - Use sensible defaults when absent
 - Must be preserved if present
@@ -79,6 +86,7 @@ These properties:
 ### 3. Media Structure Changes
 
 #### Version 4.0 Source Tracks
+
 ```json
 "sourceTracks": [
   {
@@ -92,6 +100,7 @@ These properties:
 ```
 
 #### Version 9.0 Source Tracks
+
 ```json
 "sourceTracks": [
   {
@@ -108,16 +117,19 @@ These properties:
 ### 4. Sample Rate Representation
 
 #### Version 4.0
+
 - Integer or float: `30`, `29.97`
 - Approximate for fractional rates
 
 #### Version 9.0
+
 - String fractions: `"2997/100"`, `"12081/200"`
 - Exact representation
 
 ### 5. Animation Differences
 
 #### Version 4.0
+
 ```json
 "scale0": {
   "type": "double",
@@ -133,6 +145,7 @@ These properties:
 ```
 
 #### Version 9.0
+
 ```json
 "scale0": {
   "type": "double",
@@ -152,11 +165,13 @@ These properties:
 ### 6. Effect Enhancements
 
 #### Version 4.0
+
 - Basic effects only
 - Limited parameters
 - No effect IDs
 
 #### Version 9.0
+
 - Extended effect library
 - Effect IDs for referencing
 - More parameter options
@@ -165,6 +180,7 @@ These properties:
 ### 7. Transition Improvements
 
 #### Version 4.0
+
 ```json
 {
   "name": "Fade",
@@ -174,6 +190,7 @@ These properties:
 ```
 
 #### Version 9.0
+
 ```json
 {
   "name": "Fade",
@@ -194,6 +211,7 @@ These properties:
 ### Reading Files
 
 1. **Check version first**
+
    ```javascript
    if (data.version === "4.0") {
      // Use v4.0 parsing logic
@@ -202,13 +220,15 @@ These properties:
    }
    ```
 
-2. **Handle missing properties**
+1. **Handle missing properties**
+
    ```javascript
    const allowSubFrame = data.allowSubFrameEditing ?? false;
    const loudness = data.targetLoudness ?? -18.0;
    ```
 
-3. **Parse sample rates**
+1. **Parse sample rates**
+
    ```javascript
    function parseSampleRate(rate) {
      if (typeof rate === 'string' && rate.includes('/')) {
@@ -222,17 +242,20 @@ These properties:
 ### Writing Files
 
 1. **Maintain version consistency**
+
    - Don't mix v4.0 and v9.0 properties
    - Match editRate to version
 
-2. **Time value conversion**
+1. **Time value conversion**
+
    ```javascript
    function convertTime(time, fromRate, toRate) {
      return Math.round(time * (toRate / fromRate));
    }
    ```
 
-3. **Preserve unknown properties**
+1. **Preserve unknown properties**
+
    - Keep unrecognized properties
    - Ensures forward compatibility
 
@@ -241,25 +264,29 @@ These properties:
 To upgrade v4.0 to v9.0:
 
 1. **Update version and editRate**
+
    ```json
    "version": "9.0",
    "editRate": 705600000
    ```
 
-2. **Convert all time values**
+1. **Convert all time values**
+
    ```javascript
    const ratio = 705600000 / 60;
    newTime = Math.round(oldTime * ratio);
    ```
 
-3. **Add new properties**
+1. **Add new properties**
+
    ```json
    "allowSubFrameEditing": false,
    "targetLoudness": -18.0,
    "shouldApplyLoudnessNormalization": true
    ```
 
-4. **Update sample rate format**
+1. **Update sample rate format**
+
    ```javascript
    // Convert 29.97 to "2997/100"
    function toFraction(decimal, precision = 100) {
@@ -271,6 +298,7 @@ To upgrade v4.0 to v9.0:
 ## Platform Differences
 
 ### Mac vs Windows
+
 ```json
 "authoringClientName": {
   "platform": "Mac" | "Windows"
@@ -278,42 +306,47 @@ To upgrade v4.0 to v9.0:
 ```
 
 No format differences between platforms, but:
+
 - File paths use forward slashes on both
 - Media codec support varies
 - Some effects are platform-specific
 
 ## Feature Support Matrix
 
-| Feature | v4.0 | v9.0 |
-|---------|------|------|
-| Basic editing | ✓ | ✓ |
-| Keyframe animation | ✓ | ✓ |
-| Sub-frame editing | ✗ | ✓ |
-| Loudness normalization | ✗ | ✓ |
-| Fractional frame rates | Limited | ✓ |
-| Advanced effects | Limited | ✓ |
-| Custom effects | ✗ | ✓ |
-| Effect IDs | ✗ | ✓ |
-| Transition attributes | Basic | Full |
+| Feature                | v4.0    | v9.0 |
+| ---------------------- | ------- | ---- |
+| Basic editing          | ✓       | ✓    |
+| Keyframe animation     | ✓       | ✓    |
+| Sub-frame editing      | ✗       | ✓    |
+| Loudness normalization | ✗       | ✓    |
+| Fractional frame rates | Limited | ✓    |
+| Advanced effects       | Limited | ✓    |
+| Custom effects         | ✗       | ✓    |
+| Effect IDs             | ✗       | ✓    |
+| Transition attributes  | Basic   | Full |
 
 ## Best Practices
 
 1. **Version Detection**
+
    - Check version before processing
    - Support both formats when possible
    - Handle unknown versions gracefully
 
-2. **Time Handling**
+1. **Time Handling**
+
    - Use high-precision arithmetic
    - Round appropriately
    - Test edge cases
 
-3. **Property Management**
+1. **Property Management**
+
    - Set defaults for missing properties
    - Preserve unrecognized properties
    - Validate data types
 
-4. **Testing**
+1. **Testing**
+
    - Test with files from multiple Camtasia versions
    - Verify time conversions work correctly
    - Check effect compatibility across versions

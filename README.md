@@ -25,6 +25,7 @@ pip install camtasio
 ```
 
 For development:
+
 ```bash
 git clone https://github.com/twardoch/camtasio.git
 cd camtasio
@@ -94,29 +95,31 @@ saver.save_dict(scaled_data, "scaled_project.tscproj")
 
 ## Available Commands
 
-| Command         | Description                  | Example                          |
-|----------------|------------------------------|----------------------------------|
-| `info`         | Show project info            | `camtasio info project.tscproj --detailed` |
-| `validate`     | Check project integrity      | `camtasio validate project.tscproj` |
-| `xyscale`      | Scale canvas dimensions      | `camtasio xyscale project.tscproj 1.5` |
-| `timescale`    | Scale timeline duration      | `camtasio timescale project.tscproj 0.5` |
-| `media_ls`     | List media bin contents      | `camtasio media_ls project.tscproj --detailed` |
-| `media_rm`     | Remove unused media          | `camtasio media_rm project.tscproj` |
-| `media_replace`| Replace media paths          | `camtasio media_replace project.tscproj old.mp4 new.mp4` |
-| `track_ls`     | List timeline tracks         | `camtasio track_ls project.tscproj --detailed` |
-| `marker_ls`    | List timeline markers        | `camtasio marker_ls project.tscproj` |
-| `analyze`      | Generate analysis report     | `camtasio analyze project.tscproj` |
-| `batch`        | Process multiple files       | `camtasio batch "*.tscproj" info` |
-| `version`      | Show version info            | `camtasio version`               |
+| Command         | Description              | Example                                                  |
+| --------------- | ------------------------ | -------------------------------------------------------- |
+| `info`          | Show project info        | `camtasio info project.tscproj --detailed`               |
+| `validate`      | Check project integrity  | `camtasio validate project.tscproj`                      |
+| `xyscale`       | Scale canvas dimensions  | `camtasio xyscale project.tscproj 1.5`                   |
+| `timescale`     | Scale timeline duration  | `camtasio timescale project.tscproj 0.5`                 |
+| `media_ls`      | List media bin contents  | `camtasio media_ls project.tscproj --detailed`           |
+| `media_rm`      | Remove unused media      | `camtasio media_rm project.tscproj`                      |
+| `media_replace` | Replace media paths      | `camtasio media_replace project.tscproj old.mp4 new.mp4` |
+| `track_ls`      | List timeline tracks     | `camtasio track_ls project.tscproj --detailed`           |
+| `marker_ls`     | List timeline markers    | `camtasio marker_ls project.tscproj`                     |
+| `analyze`       | Generate analysis report | `camtasio analyze project.tscproj`                       |
+| `batch`         | Process multiple files   | `camtasio batch "*.tscproj" info`                        |
+| `version`       | Show version info        | `camtasio version`                                       |
 
 ## Project Structure
 
 A Camtasia project (`.cmproj`) is a directory containing:
+
 - `project.tscproj` – Main JSON file
 - `media/` – Imported media files
 - macOS metadata files (bookmarks.plist, docPrefs)
 
 The `.tscproj` file includes:
+
 - Canvas size and frame rate
 - Media bin with imported files
 - Timeline with scenes, tracks, and clips
@@ -229,6 +232,7 @@ MIT – see [LICENSE](LICENSE).
 ## Acknowledgments
 
 Tools used:
+
 - 📦 `uv`, `hatch` – packaging
 - 🔍 `ruff` – linting
 - 🧪 `pytest` – testing

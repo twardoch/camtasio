@@ -3,6 +3,7 @@
 ## Summary
 
 The `.tscproj` file is Camtasia's project format saved as JSON. It includes:
+
 - **Canvas size** (`width`, `height`) and basic settings
 - **Source media** (`sourceBin`) – imported files with metadata
 - **Timeline layout** (`timeline`) – scenes, tracks, and clips
@@ -11,6 +12,7 @@ The `.tscproj` file is Camtasia's project format saved as JSON. It includes:
 - **Effects & transitions** – visual/audio effects between clips
 
 Key scaling properties:
+
 - Root `width`/`height`: canvas dimensions
 - `rect`: `[x, y, width, height]` defining media bounds
 - `translation0`/`translation1`: X/Y positioning
@@ -19,74 +21,84 @@ Key scaling properties:
 
 ## Contents
 
-1. **@01-overview.md** – General Structure and Purpose  
-   - JSON structure  
-   - Main components: root, sourceBin, timeline  
-   - File references and paths  
-   - Use cases  
+1. **@01-overview.md** – General Structure and Purpose
 
-2. **@02-root-properties.md** – Root-Level Settings  
-   - Metadata: title, author, description  
-   - Canvas dimensions and aspect ratio  
-   - Frame rate and audio config  
-   - Version info and authoring tool details  
-   - Edit rate and time format  
+   - JSON structure
+   - Main components: root, sourceBin, timeline
+   - File references and paths
+   - Use cases
 
-3. **@03-source-media.md** – Media Management  
-   - `sourceBin` layout  
-   - File references and paths  
-   - Track types: video, audio, image  
-   - Metadata per source  
-   - Loudness normalization  
+1. **@02-root-properties.md** – Root-Level Settings
 
-4. **@04-timeline-structure.md** – Timeline Layout  
-   - Scene and track hierarchy  
-   - Track indexing and layering  
-   - Clip placement on tracks  
-   - Track parameters and settings  
-   - Magnetic tracks and locking behavior  
+   - Metadata: title, author, description
+   - Canvas dimensions and aspect ratio
+   - Frame rate and audio config
+   - Version info and authoring tool details
+   - Edit rate and time format
 
-5. **@05-media-types.md** – Media Item Categories  
-   - Video: VMFile, ScreenVMFile, UnifiedMedia  
-   - Audio: AMFile  
-   - Image: IMFile  
-   - Annotations: Callout, Group  
-   - Text and shape callouts  
+1. **@03-source-media.md** – Media Management
 
-6. **@06-animation-keyframes.md** – Animation Mechanics  
-   - Keyframe structure  
-   - Interpolation methods  
-   - Animated properties  
-   - Time handling in keyframes  
-   - Animation tracks  
+   - `sourceBin` layout
+   - File references and paths
+   - Track types: video, audio, image
+   - Metadata per source
+   - Loudness normalization
 
-7. **@07-effects-transitions.md** – Effects and Transitions  
-   - Applying and configuring effects  
-   - Transition types and duration  
-   - Audio/visual pre-roll  
-   - Effect attributes  
-   - Transition placement  
+1. **@04-timeline-structure.md** – Timeline Layout
 
-8. **@08-positioning-scaling.md** – Coordinate Systems  
-   - Canvas coordinates  
-   - Rectangle arrays (`rect`, `trackRect`)  
-   - Translation and positioning  
-   - Scale factors and transformations  
-   - Rotation (X, Y, Z axes)  
-   - Cropping  
-   - Opacity and blending  
+   - Scene and track hierarchy
+   - Track indexing and layering
+   - Clip placement on tracks
+   - Track parameters and settings
+   - Magnetic tracks and locking behavior
 
-9. **@09-version-differences.md** – Version Compatibility  
-   - Version 4.0: Camtasia 2020 and earlier  
-   - Version 9.0: Camtasia 2021+  
-   - Edit rate differences  
-   - Time format changes  
-   - Feature updates by version  
-   - Backward compatibility notes  
+1. **@05-media-types.md** – Media Item Categories
+
+   - Video: VMFile, ScreenVMFile, UnifiedMedia
+   - Audio: AMFile
+   - Image: IMFile
+   - Annotations: Callout, Group
+   - Text and shape callouts
+
+1. **@06-animation-keyframes.md** – Animation Mechanics
+
+   - Keyframe structure
+   - Interpolation methods
+   - Animated properties
+   - Time handling in keyframes
+   - Animation tracks
+
+1. **@07-effects-transitions.md** – Effects and Transitions
+
+   - Applying and configuring effects
+   - Transition types and duration
+   - Audio/visual pre-roll
+   - Effect attributes
+   - Transition placement
+
+1. **@08-positioning-scaling.md** – Coordinate Systems
+
+   - Canvas coordinates
+   - Rectangle arrays (`rect`, `trackRect`)
+   - Translation and positioning
+   - Scale factors and transformations
+   - Rotation (X, Y, Z axes)
+   - Cropping
+   - Opacity and blending
+
+1. **@09-version-differences.md** – Version Compatibility
+
+   - Version 4.0: Camtasia 2020 and earlier
+   - Version 9.0: Camtasia 2021+
+   - Edit rate differences
+   - Time format changes
+   - Feature updates by version
+   - Backward compatibility notes
 
 ## Quick Reference
 
 ### Core Scaling Properties
+
 ```json
 {
   "width": 1920.0,           // Canvas width
@@ -111,5 +123,6 @@ Key scaling properties:
 ```
 
 ### Version Check
-- **Version 4.0**: `editRate: 60`  
+
+- **Version 4.0**: `editRate: 60`
 - **Version 9.0**: `editRate: 705600000`

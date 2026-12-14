@@ -21,18 +21,21 @@ The `sourceBin` array holds all media files imported into the project. Each sour
 ## Source Item Properties
 
 ### `id` (integer)
+
 - Unique identifier for this source
 - Required
 - Referenced by timeline media items
 - Example: `1`, `2`, `3`
 
 ### `src` (string)
+
 - Relative path to the media file
 - Required
 - Format: `./media/{timestamp}/{filename}`
 - Example: `"./media/1752976336.728338/intro.mp4"`
 
 ### `rect` (array[4])
+
 - Bounding rectangle of the media
 - Format: `[x, y, width, height]`
 - Required
@@ -42,21 +45,25 @@ The `sourceBin` array holds all media files imported into the project. Each sour
 - Example: `[0, 0, 1920, 1080]`
 
 ### `lastMod` (string)
+
 - Last modification timestamp of the source file
 - Format: ISO 8601 basic format `YYYYMMDDTHHMMSS`
 - Example: `"20250419T143221"`
 
 ### `loudnessNormalization` (boolean)
+
 - Whether loudness normalization is enabled
 - Default: `true`
 - Applies to audio tracks only
 
 ### `sourceTracks` (array)
+
 - Array of tracks within the source media
 - Required
 - Note: A media file can contain multiple tracks (e.g., video + audio)
 
 ### `metadata` (object)
+
 - Additional metadata about the source
 - Common properties:
   - `timeAdded`: Timestamp when media was imported
@@ -88,12 +95,14 @@ Each source can contain multiple tracks representing different streams:
 ## Track Properties
 
 ### `range` (array[2])
+
 - Start and end points of the track
 - Format: `[start, end]`
 - Units: Track-specific time units based on `editRate`
 - Example: `[0, 9817]`
 
 ### `type` (integer)
+
 - Track type identifier
 - Values:
   - `0`: Video track
@@ -102,6 +111,7 @@ Each source can contain multiple tracks representing different streams:
 - Required
 
 ### `editRate` (integer)
+
 - Time base for this track
 - Common values:
   - Video: `1000`, `600`, `30000`, `44100`
@@ -109,6 +119,7 @@ Each source can contain multiple tracks representing different streams:
 - Used to calculate actual duration
 
 ### `trackRect` (array[4])
+
 - Track dimensions
 - Format: `[x, y, width, height]`
 - Notes:
@@ -116,6 +127,7 @@ Each source can contain multiple tracks representing different streams:
   - Audio: `[0, 0, 0, 0]`
 
 ### `sampleRate` (number/string)
+
 - Sample rate for the track
 - Format:
   - Number: Direct rate (e.g., `60`)
@@ -124,10 +136,12 @@ Each source can contain multiple tracks representing different streams:
 - Audio: Audio sample rate
 
 ### `bitDepth` (integer)
+
 - Bit depth of the track
 - Often `0` for video tracks
 
 ### `numChannels` (integer)
+
 - Number of audio channels
 - Values:
   - `0`: No audio (video/image tracks)
@@ -136,31 +150,37 @@ Each source can contain multiple tracks representing different streams:
   - Higher values for multi-channel audio
 
 ### `integratedLUFS` (float)
+
 - Integrated loudness in LUFS
 - Default: `100.0` for non-audio tracks
 - Range: Typically -40.0 to 0.0 for audio
 
 ### `peakLevel` (float)
+
 - Peak audio level
 - Default: `-1.0` for non-audio tracks
 - Range: 0.0 to 1.0 for audio (linear scale)
 
 ### `tag` (integer)
+
 - Additional track identifier/tag
 - Default: `0`
 
 ### `metaData` (string)
+
 - Track metadata string
 - Often contains filename with semicolon separator
 - Example: `"video.mp4;"`
 
 ### `parameters` (object)
+
 - Additional track parameters
 - Default: Empty object `{}`
 
 ## Media File Organization
 
 ### Directory Structure
+
 ```
 project.tscproj
 media/
@@ -172,6 +192,7 @@ media/
 ```
 
 ### Timestamp Folders
+
 - Format: Unix timestamp with microseconds
 - Purpose: Avoid naming conflicts
 - Created during import session
@@ -179,6 +200,7 @@ media/
 ## Common Source Patterns
 
 ### Video with Audio
+
 ```json
 {
   "id": 1,
@@ -200,6 +222,7 @@ media/
 ```
 
 ### Audio Only
+
 ```json
 {
   "id": 2,
@@ -216,6 +239,7 @@ media/
 ```
 
 ### Still Image
+
 ```json
 {
   "id": 3,
@@ -236,11 +260,13 @@ media/
 To calculate actual duration in seconds:
 
 ### For Version 4.0
+
 ```
 durationSeconds = (range[1] - range[0]) / editRate
 ```
 
 ### For Version 9.0
+
 ```
 // Convert track time to project time
 projectTime = (range[1] - range[0]) * (projectEditRate / trackEditRate)
@@ -251,21 +277,25 @@ durationSeconds = projectTime / projectEditRate
 ## Best Practices
 
 1. **Path Management**
+
    - Use relative paths
    - Maintain media folder structure
    - Handle missing files gracefully
 
-2. **ID Assignment**
+1. **ID Assignment**
+
    - Use sequential integers
    - Never reuse IDs
    - Start from 1
 
-3. **Metadata Preservation**
+1. **Metadata Preservation**
+
    - Preserve unknown properties
    - Maintain timestamp formats
    - Keep original filenames in metaData
 
-4. **Track Analysis**
+1. **Track Analysis**
+
    - Check `type` to determine track nature
    - Use `numChannels` to identify audio
    - Verify `trackRect` matches `rect` for video

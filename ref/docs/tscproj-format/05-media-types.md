@@ -30,37 +30,47 @@ All media items share these base properties:
 ### Core Properties
 
 #### `id` (integer)
+
 Unique identifier for this media item. Must be unique across the entire timeline.
 
 #### `_type` (string)
+
 Media type identifier. See media types below for valid values.
 
 #### `src` (integer)
+
 Source media ID from sourceBin. Required for all types except generated content. References `sourceBin[].id`.
 
 #### `trackNumber` (integer)
+
 Source track to use for multi-track sources. Default: `0`. Example: `0` for video, `1` for audio in the same file.
 
 ### Timing Properties
 
 #### `start` (integer)
+
 Position on timeline. Units: project edit rate. Required.
 
 #### `duration` (integer)
+
 Length on timeline. Units: project edit rate. Required.
 
 #### `mediaStart` (integer)
+
 In-point within source media. Units: source media edit rate. Default: `0`.
 
 #### `mediaDuration` (integer)
+
 Length of source media used. Units: source media edit rate. Default: same as `duration`.
 
 #### `scalar` (float)
+
 Playback speed multiplier. Default: `1`. Examples: `2` = double speed, `0.5` = half speed.
 
 ## Video Media Types
 
 ### VMFile
+
 Basic video clip.
 
 ```json
@@ -81,6 +91,7 @@ Basic video clip.
 ```
 
 ### ScreenVMFile
+
 Screen recording with audio sync control.
 
 ```json
@@ -95,6 +106,7 @@ Screen recording with audio sync control.
 ```
 
 ### UnifiedMedia
+
 Combined video and audio tracks from the same source.
 
 ```json
@@ -118,6 +130,7 @@ Combined video and audio tracks from the same source.
 ## Audio Media Types
 
 ### AMFile
+
 Audio clip with channel control.
 
 ```json
@@ -140,6 +153,7 @@ Audio clip with channel control.
 ```
 
 #### Audio Attributes
+
 - **`gain`** (float): Audio gain multiplier
 - **`mixToMono`** (boolean): Convert to mono
 - **`loudnessNormalization`** (boolean): Apply normalization
@@ -148,6 +162,7 @@ Audio clip with channel control.
 ## Image Media Types
 
 ### IMFile
+
 Still image.
 
 ```json
@@ -167,6 +182,7 @@ Still image.
 ## Annotation Types
 
 ### Callout
+
 Visual annotation with shape and styling.
 
 ```json
@@ -195,6 +211,7 @@ Visual annotation with shape and styling.
 ```
 
 ### Text Callout
+
 Text-based annotation.
 
 ```json
@@ -224,6 +241,7 @@ Text-based annotation.
 ```
 
 #### Callout Shapes
+
 - `"shape-rectangle"`
 - `"shape-rounded-rectangle"`
 - `"shape-ellipse"`
@@ -234,6 +252,7 @@ Text-based annotation.
 - `"text"`
 
 #### Text Attributes
+
 ```json
 "textAttributes": {
   "type": "textAttributeList",
@@ -253,6 +272,7 @@ Text-based annotation.
 ```
 
 ### Group
+
 Container for nested media items.
 
 ```json
@@ -270,26 +290,28 @@ Container for nested media items.
 ## Media Parameters
 
 ### Transform Parameters
+
 All visual media supports these parameters:
 
-| Parameter | Description | Default | Range |
-|-----------|-------------|---------|-------|
-| `translation0` | X position | 0.0 | -∞ to +∞ |
-| `translation1` | Y position | 0.0 | -∞ to +∞ |
-| `scale0` | X scale | 1.0 | 0.0 to +∞ |
-| `scale1` | Y scale | 1.0 | 0.0 to +∞ |
-| `rotation0` | X rotation | 0.0 | -360 to 360 |
-| `rotation1` | Y rotation | 0.0 | -360 to 360 |
-| `rotation2` | Z rotation | 0.0 | -360 to 360 |
-| `opacity` | Transparency | 1.0 | 0.0 to 1.0 |
+| Parameter      | Description  | Default | Range       |
+| -------------- | ------------ | ------- | ----------- |
+| `translation0` | X position   | 0.0     | -∞ to +∞    |
+| `translation1` | Y position   | 0.0     | -∞ to +∞    |
+| `scale0`       | X scale      | 1.0     | 0.0 to +∞   |
+| `scale1`       | Y scale      | 1.0     | 0.0 to +∞   |
+| `rotation0`    | X rotation   | 0.0     | -360 to 360 |
+| `rotation1`    | Y rotation   | 0.0     | -360 to 360 |
+| `rotation2`    | Z rotation   | 0.0     | -360 to 360 |
+| `opacity`      | Transparency | 1.0     | 0.0 to 1.0  |
 
 ### Cropping Parameters
-| Parameter | Description | Default |
-|-----------|-------------|---------|
-| `geometryCrop0` | Left crop | 0.0 |
-| `geometryCrop1` | Top crop | 0.0 |
-| `geometryCrop2` | Right crop | 0.0 |
-| `geometryCrop3` | Bottom crop | 0.0 |
+
+| Parameter       | Description | Default |
+| --------------- | ----------- | ------- |
+| `geometryCrop0` | Left crop   | 0.0     |
+| `geometryCrop1` | Top crop    | 0.0     |
+| `geometryCrop2` | Right crop  | 0.0     |
+| `geometryCrop3` | Bottom crop | 0.0     |
 
 ## Media Metadata
 
@@ -322,21 +344,25 @@ For grouped visual elements:
 ## Best Practices
 
 1. **Type Selection**
+
    - Match content to appropriate media type
    - Use UnifiedMedia for synchronized video/audio
    - Use Groups for complex annotations
 
-2. **Parameter Defaults**
+1. **Parameter Defaults**
+
    - Include default transform values
    - Set opacity to 1.0 unless fading
    - Initialize scale to 1.0
 
-3. **ID Management**
+1. **ID Management**
+
    - IDs must be unique across timeline
    - Use sequential numbering
    - Don't reuse IDs
 
-4. **Source References**
+1. **Source References**
+
    - Verify source exists in sourceBin
    - Match trackNumber to available tracks
    - Handle missing sources gracefully

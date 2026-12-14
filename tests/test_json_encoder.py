@@ -26,7 +26,7 @@ class TestCamtasiaJSONEncoder:
             "boolean": True,
             "null": None,
             "array": [1, 2, 3],
-            "nested": {"key": "value"}
+            "nested": {"key": "value"},
         }
 
         result = encoder.encode(data)
@@ -43,7 +43,7 @@ class TestCamtasiaJSONEncoder:
 
     def test_encode_positive_infinity(self, encoder):
         """Test encoding positive infinity."""
-        data = {"value": float('inf')}
+        data = {"value": float("inf")}
 
         result = encoder.encode(data)
         parsed = json.loads(result)
@@ -53,7 +53,7 @@ class TestCamtasiaJSONEncoder:
 
     def test_encode_negative_infinity(self, encoder):
         """Test encoding negative infinity."""
-        data = {"value": float('-inf')}
+        data = {"value": float("-inf")}
 
         result = encoder.encode(data)
         parsed = json.loads(result)
@@ -63,7 +63,7 @@ class TestCamtasiaJSONEncoder:
 
     def test_encode_nan(self, encoder):
         """Test encoding NaN."""
-        data = {"value": float('nan')}
+        data = {"value": float("nan")}
 
         result = encoder.encode(data)
         parsed = json.loads(result)
@@ -76,12 +76,12 @@ class TestCamtasiaJSONEncoder:
         data = {
             "level1": {
                 "level2": {
-                    "inf": float('inf'),
-                    "neg_inf": float('-inf'),
-                    "nan": float('nan'),
-                    "normal": 42.5
+                    "inf": float("inf"),
+                    "neg_inf": float("-inf"),
+                    "nan": float("nan"),
+                    "normal": 42.5,
                 },
-                "array": [float('inf'), float('-inf'), float('nan'), 1.0]
+                "array": [float("inf"), float("-inf"), float("nan"), 1.0],
             }
         }
 
@@ -98,21 +98,21 @@ class TestCamtasiaJSONEncoder:
         # Check array values
         array = parsed["level1"]["array"]
         assert array[0] == -encoder.MIN_SAFE_FLOAT  # +inf
-        assert array[1] == encoder.MIN_SAFE_FLOAT   # -inf
-        assert array[2] == 0.0                      # nan
-        assert array[3] == 1.0                      # normal
+        assert array[1] == encoder.MIN_SAFE_FLOAT  # -inf
+        assert array[2] == 0.0  # nan
+        assert array[3] == 1.0  # normal
 
     def test_encode_array_of_special_values(self, encoder):
         """Test encoding array containing only special float values."""
-        data = [float('inf'), float('-inf'), float('nan')]
+        data = [float("inf"), float("-inf"), float("nan")]
 
         result = encoder.encode(data)
         parsed = json.loads(result)
 
         assert len(parsed) == 3
         assert parsed[0] == -encoder.MIN_SAFE_FLOAT  # +inf
-        assert parsed[1] == encoder.MIN_SAFE_FLOAT   # -inf
-        assert parsed[2] == 0.0                      # nan
+        assert parsed[1] == encoder.MIN_SAFE_FLOAT  # -inf
+        assert parsed[2] == 0.0  # nan
 
     def test_encode_mixed_types_with_special_floats(self, encoder):
         """Test encoding mixed data types including special floats."""
@@ -120,14 +120,11 @@ class TestCamtasiaJSONEncoder:
             "string": "test",
             "int": 100,
             "normal_float": 3.14159,
-            "inf": float('inf'),
-            "neg_inf": float('-inf'),
-            "nan": float('nan'),
-            "array": ["text", 42, float('inf')],
-            "nested": {
-                "bool": True,
-                "special": float('nan')
-            }
+            "inf": float("inf"),
+            "neg_inf": float("-inf"),
+            "nan": float("nan"),
+            "array": ["text", 42, float("inf")],
+            "nested": {"bool": True, "special": float("nan")},
         }
 
         result = encoder.encode(data)
@@ -148,11 +145,11 @@ class TestCamtasiaJSONEncoder:
 
     def test_iterencode_special_values(self, encoder):
         """Test iterencode method with special values."""
-        data = {"inf": float('inf'), "normal": 42}
+        data = {"inf": float("inf"), "normal": 42}
 
         # Collect all chunks from iterator
         chunks = list(encoder.iterencode(data))
-        result = ''.join(chunks)
+        result = "".join(chunks)
 
         parsed = json.loads(result)
         assert parsed["inf"] == -encoder.MIN_SAFE_FLOAT
@@ -160,11 +157,11 @@ class TestCamtasiaJSONEncoder:
 
     def test_iterencode_one_shot(self, encoder):
         """Test iterencode with _one_shot parameter."""
-        data = {"value": float('nan')}
+        data = {"value": float("nan")}
 
         # Test with _one_shot=True
         chunks = list(encoder.iterencode(data, _one_shot=True))
-        result = ''.join(chunks)
+        result = "".join(chunks)
 
         parsed = json.loads(result)
         assert parsed["value"] == 0.0
@@ -173,18 +170,18 @@ class TestCamtasiaJSONEncoder:
         """Test _preprocess method directly."""
         # Test float preprocessing
         assert encoder._preprocess(3.14) == 3.14
-        assert encoder._preprocess(float('inf')) == -encoder.MIN_SAFE_FLOAT
-        assert encoder._preprocess(float('-inf')) == encoder.MIN_SAFE_FLOAT
-        assert encoder._preprocess(float('nan')) == 0.0
+        assert encoder._preprocess(float("inf")) == -encoder.MIN_SAFE_FLOAT
+        assert encoder._preprocess(float("-inf")) == encoder.MIN_SAFE_FLOAT
+        assert encoder._preprocess(float("nan")) == 0.0
 
         # Test dict preprocessing
-        input_dict = {"inf": float('inf'), "normal": 42}
+        input_dict = {"inf": float("inf"), "normal": 42}
         result_dict = encoder._preprocess(input_dict)
         assert result_dict["inf"] == -encoder.MIN_SAFE_FLOAT
         assert result_dict["normal"] == 42
 
         # Test list preprocessing
-        input_list = [float('nan'), 1.0, float('-inf')]
+        input_list = [float("nan"), 1.0, float("-inf")]
         result_list = encoder._preprocess(input_list)
         assert result_list[0] == 0.0
         assert result_list[1] == 1.0
@@ -216,20 +213,20 @@ class TestCamtasiaJSONEncoder:
                             "id": 1,
                             "media": {
                                 "position": {
-                                    "x": float('inf'),  # This might happen in buggy projects
-                                    "y": float('-inf'),
-                                    "z": float('nan')
+                                    "x": float("inf"),  # This might happen in buggy projects
+                                    "y": float("-inf"),
+                                    "z": float("nan"),
                                 },
                                 "scale": 1.0,
-                                "rotation": 0.0
+                                "rotation": 0.0,
                             },
                             "effects": [
                                 {
                                     "type": "blur",
-                                    "intensity": float('nan'),  # Invalid effect value
-                                    "enabled": True
+                                    "intensity": float("nan"),  # Invalid effect value
+                                    "enabled": True,
                                 }
-                            ]
+                            ],
                         }
                     ]
                 }
@@ -242,8 +239,8 @@ class TestCamtasiaJSONEncoder:
         # Navigate to the position object
         position = parsed["project"]["timeline"]["tracks"][0]["media"]["position"]
         assert position["x"] == -encoder.MIN_SAFE_FLOAT  # +inf converted
-        assert position["y"] == encoder.MIN_SAFE_FLOAT   # -inf converted
-        assert position["z"] == 0.0                      # nan converted
+        assert position["y"] == encoder.MIN_SAFE_FLOAT  # -inf converted
+        assert position["z"] == 0.0  # nan converted
 
         # Check other values are preserved
         media = parsed["project"]["timeline"]["tracks"][0]["media"]
@@ -273,11 +270,7 @@ class TestCamtasiaJSONEncoder:
 
     def test_large_numbers(self, encoder):
         """Test encoding very large but finite numbers."""
-        data = {
-            "large_positive": 1e100,
-            "large_negative": -1e100,
-            "very_small": 1e-100
-        }
+        data = {"large_positive": 1e100, "large_negative": -1e100, "very_small": 1e-100}
 
         result = encoder.encode(data)
         parsed = json.loads(result)
@@ -289,10 +282,7 @@ class TestCamtasiaJSONEncoder:
 
     def test_zero_and_negative_zero(self, encoder):
         """Test encoding zero and negative zero."""
-        data = {
-            "zero": 0.0,
-            "negative_zero": -0.0
-        }
+        data = {"zero": 0.0, "negative_zero": -0.0}
 
         result = encoder.encode(data)
         parsed = json.loads(result)

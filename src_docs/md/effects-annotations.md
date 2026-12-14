@@ -26,7 +26,7 @@ for annotation in annotations:
 ### Annotation Categories
 
 - **Callouts**: Text boxes with customizable styling
-- **Shapes**: Rectangles, circles, arrows, and custom shapes  
+- **Shapes**: Rectangles, circles, arrows, and custom shapes
 - **Highlights**: Spotlight effects and highlight boxes
 - **Sketches**: Hand-drawn annotations and markup
 - **Transitions**: Scene changes and visual effects
@@ -735,5 +735,5 @@ for optimization in optimizations:
 Continue exploring advanced Camtasio features:
 
 - **[Scaling Operations](scaling-operations.md)** - Resolution and size management
-- **[Batch Processing](batch-processing.md)** - Automating operations across multiple projects  
+- **[Batch Processing](batch-processing.md)** - Automating operations across multiple projects
 - **[File Format Details](file-format.md)** - Deep dive into Camtasia file formats

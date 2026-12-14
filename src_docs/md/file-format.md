@@ -20,15 +20,16 @@ my_tutorial.cmproj/          ← a folder, not a binary
 
 The `project.tscproj` file has five meaningful top-level keys:
 
-| Key | What it stores |
-|-----|---------------|
-| `version` | Format version string, e.g. `"9.0"` |
-| `width` / `height` | Canvas size in pixels (e.g. 1920 × 1080) |
-| `editRate` | Internal time unit — ticks per second (usually 705600000) |
-| `sourceBin` | List of every media file the project knows about |
-| `timeline` | The edit — scenes, tracks, clips, transitions, effects |
+| Key                | What it stores                                            |
+| ------------------ | --------------------------------------------------------- |
+| `version`          | Format version string, e.g. `"9.0"`                       |
+| `width` / `height` | Canvas size in pixels (e.g. 1920 × 1080)                  |
+| `editRate`         | Internal time unit — ticks per second (usually 705600000) |
+| `sourceBin`        | List of every media file the project knows about          |
+| `timeline`         | The edit — scenes, tracks, clips, transitions, effects    |
 
 **All time values are stored as integer ticks**, not seconds. To convert:
+
 ```python
 seconds = ticks / edit_rate   # e.g. 705600000 ticks = 1 second
 ```
@@ -1021,7 +1022,7 @@ if check_result["warnings"]:
 Deep knowledge of Camtasia's file format enables:
 
 - **Automation**: Batch processing workflows
-- **Custom tools**: Specialized functionality for specific needs  
+- **Custom tools**: Specialized functionality for specific needs
 - **Integration**: Connection with other video production systems
 - **Debugging**: Project file diagnostics and repair
 - **Extensions**: Features beyond standard Camtasia capabilities

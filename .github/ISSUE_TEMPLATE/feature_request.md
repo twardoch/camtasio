@@ -17,11 +17,13 @@ A clear and concise description of any alternative solutions or features you've 
 
 **Use Case**
 Describe the specific use case or workflow this feature would enable:
+
 - What type of projects would benefit?
 - How would this integrate with existing functionality?
 - What's the expected frequency of use?
 
 **Proposed API (if applicable)**
+
 ```python
 # Example of how you envision the feature being used
 project = Project("example.cmproj")

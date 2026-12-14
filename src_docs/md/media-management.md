@@ -584,6 +584,6 @@ for result in results:
 Continue exploring Camtasio features:
 
 - **[Effects & Annotations](effects-annotations.md)** - Adding visual elements and callouts
-- **[Scaling Operations](scaling-operations.md)** - Resolution and size management  
+- **[Scaling Operations](scaling-operations.md)** - Resolution and size management
 - **[Batch Processing](batch-processing.md)** - Automating operations across multiple projects
 - **[File Format Details](file-format.md)** - Deep dive into Camtasia file formats

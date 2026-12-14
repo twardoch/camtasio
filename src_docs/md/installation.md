@@ -10,11 +10,11 @@ Install Camtasio in any environment.
 
 ### Core Dependencies
 
-- `pydantic >= 2.0` – Data validation and serialization  
-- `click >= 8.0` – Command-line interface framework  
-- `fire >= 0.5` – Alternative CLI framework  
-- `rich >= 13.0` – Rich terminal output  
-- `loguru >= 0.7` – Advanced logging  
+- `pydantic >= 2.0` – Data validation and serialization
+- `click >= 8.0` – Command-line interface framework
+- `fire >= 0.5` – Alternative CLI framework
+- `rich >= 13.0` – Rich terminal output
+- `loguru >= 0.7` – Advanced logging
 
 ## Installation Methods
 
@@ -120,6 +120,7 @@ uv tool install camtasio
 ```
 
 **Notes:**
+
 - Make sure Python is in your PATH.
 - Use Windows Terminal for a better CLI experience.
 - Quote file paths with spaces.
@@ -136,6 +137,7 @@ pip3 install camtasio
 ```
 
 **Notes:**
+
 - Use `pip3` if you have both Python 2 and 3 installed.
 - Consider using pyenv for managing Python versions.
 
@@ -157,6 +159,7 @@ pip3 install camtasio
 ```
 
 **Notes:**
+
 - Some systems require `python3-dev` for certain dependencies.
 - Use your package manager to install Python when possible.
 
@@ -332,9 +335,9 @@ pip install camtasio
 
 #### Windows: "Python not found"
 
-1. Install Python from python.org  
-2. Check "Add to PATH" during setup  
-3. Restart your terminal  
+1. Install Python from python.org
+1. Check "Add to PATH" during setup
+1. Restart your terminal
 
 #### macOS: SSL Certificate Errors
 
@@ -399,18 +402,18 @@ Install these extensions:
 
 ### PyCharm
 
-1. Set up a Python interpreter pointing to your virtual environment  
-2. Install Camtasio in that interpreter  
-3. Mark the `src` directory as Sources Root  
+1. Set up a Python interpreter pointing to your virtual environment
+1. Install Camtasio in that interpreter
+1. Mark the `src` directory as Sources Root
 
 ## Next Steps
 
-- **[Quick Start](quickstart.md)** – Begin with basic operations  
-- **[Project Basics](project-basics.md)** – Understand core concepts  
-- **[CLI Reference](../cli-reference.md)** – Full command documentation  
+- **[Quick Start](quickstart.md)** – Begin with basic operations
+- **[Project Basics](project-basics.md)** – Understand core concepts
+- **[CLI Reference](../cli-reference.md)** – Full command documentation
 
 ## Getting Help
 
-- **GitHub Issues** – Report bugs or suggest features  
-- **Documentation** – Read everything else  
+- **GitHub Issues** – Report bugs or suggest features
+- **Documentation** – Read everything else
 - **Community** – Join discussions on GitHub

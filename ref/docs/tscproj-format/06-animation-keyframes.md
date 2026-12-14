@@ -46,64 +46,76 @@ Animated properties replace static values with keyframe objects:
 ## Keyframe Properties
 
 ### `type` (string)
-Data type of the animated property.  
-Values: `"double"`, `"int"`, `"color"`  
+
+Data type of the animated property.\
+Values: `"double"`, `"int"`, `"color"`\
 Required: Yes
 
 ### `defaultValue` (varies)
-Default value when no keyframes apply.  
-Type: Matches the `type` field.  
+
+Default value when no keyframes apply.\
+Type: Matches the `type` field.\
 Required: Yes
 
 ### `keyframes` (array)
-Array of keyframe objects.  
-Required: Yes  
+
+Array of keyframe objects.\
+Required: Yes\
 Note: Must be in chronological order
 
 ## Individual Keyframe Properties
 
 ### `time` (integer)
-Start time of this keyframe.  
-Units: Media item's local time (0 = start of clip)  
+
+Start time of this keyframe.\
+Units: Media item's local time (0 = start of clip)\
 Required: Yes
 
 ### `endTime` (integer)
-End time of this keyframe's influence.  
-Units: Media item's local time  
-Required: Yes  
+
+End time of this keyframe's influence.\
+Units: Media item's local time\
+Required: Yes\
 Note: Usually matches the next keyframe's `time`
 
 ### `value` (varies)
-Property value at this keyframe.  
-Type: Matches parent's `type`  
+
+Property value at this keyframe.\
+Type: Matches parent's `type`\
 Required: Yes
 
 ### `interp` (string)
-Interpolation method to next keyframe.  
+
+Interpolation method to next keyframe.\
 Values:
+
 - `"linr"`: Linear interpolation
 - `"step"`: Step/hold (no interpolation)
-- `"bezr"`: Bezier curve  
-Default: `"linr"`
+- `"bezr"`: Bezier curve\
+  Default: `"linr"`
 
 ### `duration` (integer)
-Duration to next keyframe.  
-Units: Same as `time`  
+
+Duration to next keyframe.\
+Units: Same as `time`\
 Calculation: `nextKeyframe.time - this.time`
 
 ## Animatable Properties
 
 ### Transform Properties
+
 - `translation0`, `translation1` - X/Y position
 - `scale0`, `scale1` - X/Y scale
 - `rotation0`, `rotation1`, `rotation2` - X/Y/Z rotation
 - `opacity` - Transparency
 
 ### Audio Properties
+
 - `volume` - Audio level
 - `gain` - Audio gain
 
 ### Callout Properties
+
 - Color components (RGB values)
 - Size dimensions
 - Text properties
@@ -111,6 +123,7 @@ Calculation: `nextKeyframe.time - this.time`
 ## Animation Examples
 
 ### Simple Fade In/Out
+
 ```json
 "opacity": {
   "type": "double",
@@ -142,6 +155,7 @@ Calculation: `nextKeyframe.time - this.time`
 ```
 
 ### Scale Animation (Zoom Effect)
+
 ```json
 "scale0": {
   "type": "double",
@@ -166,6 +180,7 @@ Calculation: `nextKeyframe.time - this.time`
 ```
 
 ### Position Animation (Movement)
+
 ```json
 "translation0": {
   "type": "double",
@@ -237,6 +252,7 @@ Text callouts support character-range animations:
 ```
 
 ### Text Attribute Properties
+
 - `name`: Attribute name (fontSize, fontColor, etc.)
 - `rangeStart`: Character index start
 - `rangeEnd`: Character index end
@@ -246,11 +262,13 @@ Text callouts support character-range animations:
 ## Time Calculations
 
 ### Converting Keyframe Time to Timeline Time
+
 ```
 timelineTime = mediaStart + (keyframeTime * scalar)
 ```
 
 ### Converting to Seconds
+
 ```
 seconds = time / editRate
 ```
@@ -258,32 +276,39 @@ seconds = time / editRate
 ## Interpolation Types
 
 ### Linear (`"linr"`)
+
 Constant rate of change. Straight line between keyframes. Most common.
 
 ### Step (`"step"`)
+
 Instant change at keyframe. No interpolation. Good for on/off states.
 
 ### Bezier (`"bezr"`)
+
 Smooth curved interpolation. Acceleration/deceleration. Natural motion.
 
 ## Best Practices
 
 1. **Keyframe Organization**
+
    - Keep keyframes in chronological order
    - Ensure `endTime` matches next `time`
    - Set correct `duration` values
 
-2. **Performance**
+1. **Performance**
+
    - Minimize keyframe count
    - Use linear interpolation when possible
    - Group related animations
 
-3. **Scaling Animations**
+1. **Scaling Animations**
+
    - Scale keyframe values proportionally
    - Maintain aspect ratios for scale animations
    - Adjust position keyframes for new canvas size
 
-4. **Validation**
+1. **Validation**
+
    - Check time continuity
    - Verify value ranges
    - Ensure type consistency
@@ -291,6 +316,7 @@ Smooth curved interpolation. Acceleration/deceleration. Natural motion.
 ## Common Animation Patterns
 
 ### Ken Burns Effect
+
 ```json
 // Slow zoom and pan
 "scale0": { /* gradual increase */ },
@@ -300,6 +326,7 @@ Smooth curved interpolation. Acceleration/deceleration. Natural motion.
 ```
 
 ### Bounce Effect
+
 ```json
 // Multiple keyframes with overshoot
 "translation1": {
@@ -315,6 +342,7 @@ Smooth curved interpolation. Acceleration/deceleration. Natural motion.
 ```
 
 ### Typewriter Effect
+
 ```json
 // Progressive text reveal using opacity per character
 "textAttributes": {

@@ -9,7 +9,7 @@ Understanding the fundamental concepts and structure of Camtasia projects using 
 Camtasia projects consist of two main components:
 
 1. **`.cmproj` Directory** - Contains all project assets and metadata
-2. **`project.tscproj`** - JSON file with timeline, media, and configuration data
+1. **`project.tscproj`** - JSON file with timeline, media, and configuration data
 
 ```
 my_video.cmproj/

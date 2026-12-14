@@ -31,15 +31,18 @@ A `.tscproj` file has this top-level structure:
 ## Root-Level Properties
 
 ### Project Metadata
+
 - **`title`** (string): Project title
 - **`description`** (string): Project description
 - **`author`** (string): Project author
 
 ### Canvas Settings
+
 - **`width`** (float): Canvas width in pixels
 - **`height`** (float): Canvas height in pixels
 
 ### Audio/Video Settings
+
 - **`videoFormatFrameRate`** (integer): Target frame rate (30, 60, etc.)
 - **`audioFormatSampleRate`** (integer): Audio sample rate in Hz (44100, 48000, etc.)
 - **`targetLoudness`** (float): Target loudness in LUFS (usually -18.0)
@@ -47,6 +50,7 @@ A `.tscproj` file has this top-level structure:
 - **`allowSubFrameEditing`** (boolean): Enable sub-frame editing
 
 ### Technical Properties
+
 - **`version`** (string): Project format version ("4.0", "9.0", etc.)
 - **`editRate`** (integer): Time base for timing calculations
   - Older versions: 60 (ticks per second)
@@ -79,6 +83,7 @@ The `sourceBin` array contains all imported media files:
 ```
 
 ### Source Item Properties
+
 - **`id`** (integer): Unique identifier
 - **`src`** (string): Relative path to media file
 - **`rect`** (array[4]): Bounding rectangle [x, y, width, height]
@@ -109,6 +114,7 @@ Each source item contains `sourceTracks` describing media streams:
 ```
 
 #### Track Types
+
 - **`type: 0`**: Video
 - **`type: 1`**: Image
 - **`type: 2`**: Audio
@@ -159,15 +165,18 @@ Timeline tracks contain media items:
 Media items use these `_type` values:
 
 ### Video Types
+
 - **`VMFile`**: Video from sourceBin
 - **`ScreenVMFile`**: Screen recording
 - **`IMFile`**: Still image
 - **`UnifiedMedia`**: Combined video/audio
 
 ### Audio Types
+
 - **`AMFile`**: Audio file
 
 ### Annotations
+
 - **`Callout`**: Annotation object
 - **`Group`**: Group of items
 
@@ -215,6 +224,7 @@ Time values depend on project version:
 - **Newer versions**: High-precision units (based on editRate)
 
 Key timing properties:
+
 - **`start`**: Timeline start position
 - **`duration`**: Timeline duration
 - **`mediaStart`**: Source media start point
@@ -241,6 +251,7 @@ Animated properties use keyframes:
 ```
 
 ### Keyframe Properties
+
 - **`time`**: Keyframe timestamp
 - **`endTime`**: Segment end time
 - **`value`**: Property value
@@ -309,11 +320,13 @@ Transitions between clips:
 ## Version Differences
 
 ### Camtasia 2020 and Earlier
+
 - Version: "4.0"
 - Edit rate: 60
 - Simple timing
 
 ### Camtasia 2021 and Later
+
 - Version: "9.0"
 - Edit rate: 705600000
 - High-precision timing
@@ -330,15 +343,17 @@ Media files use relative paths, typically organized in timestamped folders:
 ## Parsing Guidelines
 
 1. **Check version first** - Handle format differences appropriately
-2. **Convert time values** - Account for different editRate values
-3. **Handle missing media** - Files may be moved or deleted
-4. **Watch property types** - Numbers sometimes stored as strings
-5. **Expect missing fields** - Not all properties appear in every file
+1. **Convert time values** - Account for different editRate values
+1. **Handle missing media** - Files may be moved or deleted
+1. **Watch property types** - Numbers sometimes stored as strings
+1. **Expect missing fields** - Not all properties appear in every file
 
 ## Common Operations
 
 ### Project Scaling
+
 When changing resolution (1080p to 4K, etc.):
+
 - Update root `width` and `height`
 - Adjust all `rect` and `trackRect` values
 - Modify position properties (`translation0`, `translation1`)
@@ -346,12 +361,15 @@ When changing resolution (1080p to 4K, etc.):
 - Update animated property keyframe values
 
 ### Duration Calculation
+
 Convert timeline duration to seconds:
+
 ```
 duration_seconds = duration / editRate
 ```
 
 ### Media Type Identification
+
 - Audio tracks: `numChannels > 0`
 - Video tracks: Check `trackRect` dimensions
 - Track types: `type` field (0=video, 1=image, 2=audio)

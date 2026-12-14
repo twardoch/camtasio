@@ -28,17 +28,8 @@ class TestVersionCompatibility:
             "sourceBin": [],
             "timeline": {
                 "id": 1,
-                "sceneTrack": {
-                    "scenes": [
-                        {
-                            "duration": 300,
-                            "csml": {
-                                "tracks": []
-                            }
-                        }
-                    ]
-                }
-            }
+                "sceneTrack": {"scenes": [{"duration": 300, "csml": {"tracks": []}}]},
+            },
         }
 
     @pytest.fixture
@@ -55,17 +46,8 @@ class TestVersionCompatibility:
             "sourceBin": [],
             "timeline": {
                 "id": 1,
-                "sceneTrack": {
-                    "scenes": [
-                        {
-                            "duration": 141120000,
-                            "csml": {
-                                "tracks": []
-                            }
-                        }
-                    ]
-                }
-            }
+                "sceneTrack": {"scenes": [{"duration": 141120000, "csml": {"tracks": []}}]},
+            },
         }
 
     @pytest.fixture
@@ -77,12 +59,7 @@ class TestVersionCompatibility:
             "width": 1280,
             "height": 720,
             "sourceBin": [],
-            "timeline": {
-                "id": 1,
-                "sceneTrack": {
-                    "scenes": []
-                }
-            }
+            "timeline": {"id": 1, "sceneTrack": {"scenes": []}},
         }
 
     def test_detect_versions(self, v4_project_data, v9_project_data, legacy_project_data):
@@ -226,7 +203,7 @@ class TestVersionCompatibility:
             "height": 1080,
             "videoFormatFrameRate": 30,
             "sourceBin": [],
-            "timeline": {"id": 1, "sceneTrack": {"scenes": [{"csml": {"tracks": []}}]}}
+            "timeline": {"id": 1, "sceneTrack": {"scenes": [{"csml": {"tracks": []}}]}},
         }
 
         loader = ProjectLoader()
@@ -287,7 +264,7 @@ class TestVersionCompatibility:
             "width": 3840,
             "height": 2160,
             "sourceBin": [],
-            "timeline": {"id": 1, "sceneTrack": {"scenes": []}}
+            "timeline": {"id": 1, "sceneTrack": {"scenes": []}},
         }
 
         # Strict mode should fail
